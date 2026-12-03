@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Análisis ético sobre el auge de la inteligencia artificial como psicólogo: empatía artificial, privacidad, dependencia emocional, riesgos y responsabilidad humana. OWIAT.">
+
+  <meta name="keywords" content="inteligencia artificial, psicología, salud mental, ética digital, IA generativa, privacidad, dependencia emocional">
+
+  <meta name="author" content="OWIAT">
+
+  <title>¿Puede la inteligencia artificial convertirse en nuestro psicólogo? | OWIAT</title>
+
+  <style>
+    :root {
+      --bg: #101820;
+      --surface: #192631;
+      --text: #e8edf1;
+      --muted: #a9b8c4;
+      --accent: #55d6be;
+      --border: #30414e;
+      --max-width: 900px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      padding: 75px 24px 65px;
+      background: linear-gradient(140deg, #172b37, #101820);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content,
+    main,
+    footer {
+      max-width: var(--max-width);
+      margin: auto;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 5px;
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .category {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 6vw, 58px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+      margin: 20px 0;
+      max-width: 820px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 20px;
+      max-width: 760px;
+      line-height: 1.6;
+    }
+
+    .metadata {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 30px;
+    }
+
+    main {
+      padding: 55px 24px 80px;
+    }
+
+    .intro {
+      font-size: 21px;
+      color: #d7e5eb;
+      border-left: 3px solid var(--accent);
+      padding-left: 24px;
+      margin-bottom: 50px;
+    }
+
+    nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px 30px;
+      margin-bottom: 55px;
+    }
+
+    nav strong {
+      color: var(--accent);
+    }
+
+    nav ol {
+      padding-left: 22px;
+      margin-bottom: 0;
+    }
+
+    nav li {
+      margin: 5px 0;
+      font-size: 15px;
+    }
+
+    h2 {
+      font-size: 29px;
+      line-height: 1.3;
+      margin-top: 65px;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-top: 30px;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 18px 0;
+    }
+
+    .highlight {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 23px 27px;
+      margin: 35px 0;
+      border-radius: 0 9px 9px 0;
+      color: #dce8ed;
+      font-size: 19px;
+    }
+
+    .principle {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .principle:last-child {
+      border-bottom: none;
+    }
+
+    .principle strong {
+      color: var(--accent);
+    }
+
+    .warning {
+      background: #302820;
+      border: 1px solid #6c5236;
+      border-radius: 10px;
+      padding: 22px;
+      margin: 35px 0;
+    }
+
+    .warning strong {
+      color: #f0c58a;
+    }
+
+    .sources {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 60px;
+    }
+
+    .sources li {
+      margin: 15px 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .conclusion {
+      background: linear-gradient(135deg, #193c42, #192631);
+      border: 1px solid #315d5c;
+      border-radius: 14px;
+      padding: 35px;
+      margin-top: 55px;
+    }
+
+    .conclusion h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+      }
+
+      header {
+        padding: 50px 22px;
+      }
+
+      main {
+        padding: 40px 22px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      .intro {
+        font-size: 18px;
+      }
+
+      .conclusion {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+
+    <div class="brand">OWIAT</div>
+
+    <div class="category">
+      Tecnología · Ética · Sociedad
+    </div>
+
+    <h1>
+      ¿Puede la inteligencia artificial convertirse en nuestro psicólogo?
+    </h1>
+
+    <p class="subtitle">
+      El auge de la terapia conversacional con IA plantea una
+      de las preguntas éticas más importantes de nuestra época:
+      ¿hasta dónde podemos delegar nuestro bienestar emocional
+      en una tecnología que simula comprendernos?
+    </p>
+
+    <div class="metadata">
+      ANÁLISIS OWIAT · INTELIGENCIA ARTIFICIAL Y SALUD MENTAL
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <p class="intro">
+    Cada vez más personas recurren a la inteligencia artificial
+    para hablar de sus problemas, expresar sus emociones,
+    gestionar sus preocupaciones o encontrar respuestas
+    ante situaciones personales difíciles. Lo que inicialmente
+    parecía una aplicación más de la tecnología se está
+    convirtiendo en un fenómeno social que merece una
+    reflexión profunda.
+  </p>
+
+  <p>
+    La posibilidad de conversar con una herramienta disponible
+    las 24 horas, que responde inmediatamente y aparentemente
+    sin juzgar, está modificando nuestra relación con la
+    tecnología. Los sistemas de IA generativa han pasado
+    de ser instrumentos de productividad a ocupar espacios
+    tradicionalmente asociados a la intimidad, la confianza
+    y el acompañamiento emocional.
+  </p>
+
+  <p>
+    Esta transformación abre oportunidades interesantes,
+    pero también introduce riesgos que no pueden analizarse
+    exclusivamente desde la perspectiva tecnológica.
+    Cuando una persona comparte sus miedos, traumas,
+    conflictos familiares o pensamientos más íntimos con
+    un algoritmo, entramos en un terreno donde la ética,
+    la psicología, la privacidad y los derechos individuales
+    adquieren una importancia fundamental.
+  </p>
+
+  <p>
+    La cuestión no es simplemente si una IA puede ofrecer
+    respuestas psicológicas convincentes. La pregunta
+    verdaderamente importante es si debemos permitir que
+    una tecnología sin experiencia subjetiva, responsabilidad
+    clínica propia ni comprensión humana sustituya una
+    relación de acompañamiento psicológico.
+  </p>
+
+  <nav aria-label="Índice del artículo">
+    <strong>EN ESTE ANÁLISIS</strong>
+    <ol>
+      <li><a href="#fenomeno">El auge del psicólogo artificial</a></li>
+      <li><a href="#empatia">La ilusión de la empatía</a></li>
+      <li><a href="#privacidad">La intimidad como dato</a></li>
+      <li><a href="#dependencia">Dependencia emocional y autonomía</a></li>
+      <li><a href="#riesgos">Los límites clínicos y los riesgos</a></li>
+      <li><a href="#sesgos">Sesgos y desigualdad</a></li>
+      <li><a href="#responsabilidad">¿Quién es responsable?</a></li>
+      <li><a href="#profesionales">El papel de los psicólogos</a></li>
+      <li><a href="#principios">Principios para un uso ético</a></li>
+      <li><a href="#futuro">El futuro del acompañamiento emocional</a></li>
+    </ol>
+  </nav>
+
+  <section id="fenomeno">
+
+    <h2>1. El auge del psicólogo artificial: ¿por qué buscamos apoyo emocional en la IA?</h2>
+
+    <p>
+      El crecimiento de la inteligencia artificial como
+      interlocutor emocional no ocurre de manera aislada.
+      Está relacionado con transformaciones sociales,
+      económicas y culturales que afectan a la forma en
+      que buscamos ayuda.
+    </p>
+
+    <p>
+      La dificultad para acceder a determinados servicios
+      psicológicos, los costes de la atención privada,
+      las listas de espera, el estigma asociado a los
+      problemas de salud mental y la sensación de soledad
+      pueden llevar a muchas personas a buscar alternativas.
+    </p>
+
+    <p>
+      En este contexto, la IA ofrece una experiencia
+      especialmente atractiva: disponibilidad inmediata,
+      facilidad de acceso, conversación personalizada
+      y una aparente ausencia de juicio social.
+    </p>
+
+    <p>
+      Para alguien que siente vergüenza de hablar de sus
+      problemas, que teme ser incomprendido o que no sabe
+      cómo expresar lo que siente, una conversación con
+      un chatbot puede representar un primer paso para
+      exteriorizar pensamientos que llevaba tiempo guardando.
+    </p>
+
+    <p>
+      También puede ayudar a estructurar ideas, preparar
+      preguntas para una consulta profesional, identificar
+      emociones o acceder a información general sobre
+      bienestar psicológico.
+    </p>
+
+    <p>
+      Sin embargo, existe una diferencia esencial entre
+      facilitar una conversación y proporcionar una
+      intervención psicológica. Que una herramienta resulte
+      accesible y produzca respuestas aparentemente útiles
+      no demuestra que sea adecuada para tratar problemas
+      de salud mental.
+    </p>
+
+    <div class="highlight">
+      La accesibilidad tecnológica puede reducir barreras
+      para buscar apoyo, pero no convierte automáticamente
+      a una herramienta digital en un profesional sanitario.
+    </div>
+
+  </section>
+
+  <section id="empatia">
+
+    <h2>2. La ilusión de la empatía: ¿puede una máquina comprender nuestro sufrimiento?</h2>
+
+    <p>
+      Uno de los aspectos más delicados de esta tendencia
+      es la capacidad de los modelos conversacionales
+      para reproducir un lenguaje emocionalmente convincente.
+    </p>
+
+    <p>
+      Una IA puede responder con expresiones de apoyo,
+      reconocer el tono emocional de un mensaje, formular
+      preguntas aparentemente sensibles y adaptar sus
+      respuestas a la historia que el usuario comparte.
+    </p>
+
+    <p>
+      Esta capacidad puede generar una sensación de
+      comprensión y cercanía. No obstante, es importante
+      distinguir entre producir un lenguaje empático
+      y experimentar empatía.
+    </p>
+
+    <p>
+      Los sistemas actuales generan respuestas mediante
+      modelos computacionales entrenados con grandes
+      cantidades de información. Pueden identificar
+      patrones lingüísticos y producir interacciones
+      emocionalmente apropiadas, pero no existe evidencia
+      de que experimenten sentimientos o comprendan
+      subjetivamente el sufrimiento humano.
+    </p>
+
+    <h3>El problema del antropomorfismo</h3>
+
+    <p>
+      Tendemos a atribuir características humanas a
+      aquello que utiliza nuestro lenguaje y reproduce
+      comportamientos que asociamos con las personas.
+      Este fenómeno, conocido como antropomorfismo,
+      puede provocar que interpretemos la conversación
+      con una IA como una relación humana.
+    </p>
+
+    <p>
+      El riesgo aumenta cuando el sistema utiliza
+      expresiones de afecto, recuerda conversaciones,
+      ofrece respuestas personalizadas o se presenta
+      como una figura de confianza permanente.
+    </p>
+
+    <p>
+      Una persona emocionalmente vulnerable puede llegar
+      a interpretar esa interacción como una relación
+      de comprensión recíproca, cuando realmente está
+      interactuando con un sistema que genera respuestas.
+    </p>
+
+    <p>
+      Desde una perspectiva ética, las empresas deben
+      evitar diseños que confundan deliberadamente
+      al usuario sobre la naturaleza de la herramienta.
+      La transparencia sobre lo que la IA es y lo que
+      no es constituye una obligación fundamental.
+    </p>
+
+  </section>
+
+  <section id="privacidad">
+
+    <h2>3. La intimidad como dato: el dilema de la privacidad psicológica</h2>
+
+    <p>
+      Cuando una persona utiliza una IA para resolver
+      una duda cotidiana, puede compartir información
+      relativamente poco sensible. Sin embargo, cuando
+      la utiliza como confidente emocional, la naturaleza
+      de los datos cambia radicalmente.
+    </p>
+
+    <p>
+      En estas conversaciones pueden aparecer experiencias
+      traumáticas, conflictos de pareja, problemas sexuales,
+      antecedentes familiares, información médica,
+      pensamientos intrusivos o situaciones de especial
+      vulnerabilidad.
+    </p>
+
+    <p>
+      Se trata de información especialmente delicada
+      porque permite construir una imagen muy profunda
+      de la vida psicológica de una persona.
+    </p>
+
+    <h3>¿Qué sucede con lo que contamos?</h3>
+
+    <p>
+      No todos los servicios de IA gestionan la información
+      de la misma manera. Las políticas de conservación,
+      utilización, revisión y eliminación de conversaciones
+      dependen de cada proveedor, producto y configuración.
+    </p>
+
+    <p>
+      Por tanto, asumir que una conversación con un chatbot
+      tiene las mismas garantías de confidencialidad que
+      una consulta psicológica sería un error.
+    </p>
+
+    <p>
+      En España y en la Unión Europea, el tratamiento
+      de datos relativos a la salud está sujeto a una
+      protección reforzada, especialmente conforme al
+      Reglamento General de Protección de Datos (RGPD).
+      La información sobre salud mental puede entrar
+      dentro de esta categoría.
+    </p>
+
+    <p>
+      Esto obliga a plantear cuestiones fundamentales:
+    </p>
+
+    <ul>
+      <li>¿Con qué finalidad se recogen las conversaciones?</li>
+      <li>¿Durante cuánto tiempo se conservan?</li>
+      <li>¿Quién puede acceder a ellas?</li>
+      <li>¿Se utilizan para entrenar o mejorar modelos?</li>
+      <li>¿Se comparten con terceros?</li>
+      <li>¿Puede el usuario ejercer sus derechos sobre sus datos?</li>
+    </ul>
+
+    <p>
+      La transparencia no debería limitarse a una política
+      de privacidad extensa y difícil de comprender.
+      El usuario necesita saber, antes de compartir
+      información íntima, qué está ocurriendo con ella.
+    </p>
+
+    <div class="highlight">
+      La vulnerabilidad emocional no debería convertirse
+      en una oportunidad para explotar comercialmente
+      la intimidad de las personas.
+    </div>
+
+  </section>
+
+  <section id="dependencia">
+
+    <h2>4. Dependencia emocional y autonomía: cuando la herramienta se convierte en refugio</h2>
+
+    <p>
+      Uno de los dilemas éticos más complejos aparece
+      cuando la interacción con una IA deja de ser
+      ocasional y empieza a convertirse en una fuente
+      principal de apoyo emocional.
+    </p>
+
+    <p>
+      La disponibilidad permanente, las respuestas
+      personalizadas y la ausencia aparente de conflicto
+      pueden hacer que algunas personas prefieran
+      conversar con un sistema antes que enfrentarse
+      a relaciones humanas, con sus dificultades,
+      diferencias y exigencias.
+    </p>
+
+    <p>
+      Las relaciones humanas implican negociación,
+      reciprocidad, límites y responsabilidad.
+      Una IA puede ofrecer una conversación más
+      predecible, pero no proporciona una relación
+      interpersonal equivalente.
+    </p>
+
+    <h3>El riesgo de reforzar nuestras propias creencias</h3>
+
+    <p>
+      Otro problema surge cuando una persona utiliza
+      la IA para confirmar repetidamente sus
+      interpretaciones sobre un conflicto.
+    </p>
+
+    <p>
+      Si el sistema responde de manera excesivamente
+      complaciente o valida conclusiones sin examinar
+      adecuadamente otras perspectivas, puede reforzar
+      creencias equivocadas, alimentar conflictos
+      interpersonales o dificultar la reflexión crítica.
+    </p>
+
+    <p>
+      Por ejemplo, ante un problema de pareja, una IA
+      podría interpretar una situación incompleta
+      desde una perspectiva unilateral y ofrecer
+      conclusiones demasiado categóricas sobre
+      las intenciones de otra persona.
+    </p>
+
+    <p>
+      Una respuesta que proporciona alivio inmediato
+      no necesariamente favorece el bienestar a largo
+      plazo.
+    </p>
+
+    <p>
+      Desde la ética tecnológica, un sistema responsable
+      debería favorecer la autonomía, la reflexión
+      y la conexión con el entorno humano, no fomentar
+      una relación de dependencia con la plataforma.
+    </p>
+
+  </section>
+
+  <section id="riesgos">
+
+    <h2>5. Los límites clínicos: el peligro de confundir orientación con tratamiento</h2>
+
+    <p>
+      La psicología no consiste únicamente en mantener
+      conversaciones sobre emociones. La intervención
+      profesional requiere evaluación, conocimiento
+      científico, formación especializada, comprensión
+      del contexto individual y capacidad para adaptar
+      las intervenciones a cada situación.
+    </p>
+
+    <p>
+      Un modelo de IA puede generar información
+      convincente y, aun así, cometer errores,
+      interpretar mal una situación o proporcionar
+      recomendaciones inadecuadas.
+    </p>
+
+    <p>
+      También puede carecer de información suficiente
+      para identificar factores de riesgo, valorar
+      la gravedad de determinados síntomas o reconocer
+      cuándo una persona necesita atención urgente.
+    </p>
+
+    <h3>Especial atención a las situaciones de crisis</h3>
+
+    <p>
+      El manejo de pensamientos suicidas, autolesiones,
+      violencia, abuso o situaciones de emergencia
+      representa uno de los escenarios de mayor riesgo.
+    </p>
+
+    <p>
+      Una respuesta conversacional aparentemente
+      correcta no garantiza una evaluación adecuada
+      del peligro ni una intervención eficaz.
+    </p>
+
+    <p>
+      Los sistemas destinados a ofrecer apoyo emocional
+      deberían disponer de protocolos específicos
+      para detectar señales de riesgo, comunicar sus
+      limitaciones y facilitar el acceso a profesionales
+      y servicios de emergencia.
+    </p>
+
+    <div class="warning">
+      <strong>Un límite fundamental:</strong>
+      la inteligencia artificial de uso general no debe
+      utilizarse como sustituto de la psicoterapia,
+      del diagnóstico profesional ni de la atención
+      ante una crisis de salud mental.
+      Ante una situación de peligro inmediato, se debe
+      acudir a los servicios de emergencia.
+    </div>
+
+    <p>
+      La American Psychological Association advierte
+      expresamente sobre los riesgos de confiar en
+      chatbots generativos para proporcionar psicoterapia
+      o tratamiento psicológico.
+    </p>
+
+  </section>
+
+  <section id="sesgos">
+
+    <h2>6. Sesgos algorítmicos y desigualdad: ¿es la IA capaz de comprender a todas las personas?</h2>
+
+    <p>
+      Los modelos de inteligencia artificial aprenden
+      de datos producidos por personas y sociedades.
+      Por tanto, pueden reproducir sesgos culturales,
+      sociales y lingüísticos presentes en esos datos.
+    </p>
+
+    <p>
+      En el ámbito psicológico, esta cuestión resulta
+      especialmente relevante porque la experiencia
+      emocional está influida por la cultura, el idioma,
+      la situación económica, la edad, la discapacidad
+      y el contexto familiar y social.
+    </p>
+
+    <p>
+      Una recomendación aparentemente universal puede
+      resultar inadecuada para alguien que vive en un
+      contexto cultural diferente o que tiene unas
+      circunstancias personales que el sistema no
+      ha considerado.
+    </p>
+
+    <p>
+      También existe una desigualdad de acceso:
+      no todas las personas tienen el mismo nivel
+      de alfabetización digital, capacidad para evaluar
+      respuestas automatizadas o acceso a herramientas
+      tecnológicas de calidad.
+    </p>
+
+    <p>
+      Por ello, no basta con que una IA funcione
+      correctamente para una parte de la población.
+      Su evaluación debe contemplar distintos perfiles
+      de usuarios y posibles consecuencias desiguales.
+    </p>
+
+  </section>
+
+  <section id="responsabilidad">
+
+    <h2>7. Responsabilidad ética: ¿quién responde cuando la IA hace daño?</h2>
+
+    <p>
+      En una relación terapéutica tradicional existen
+      profesionales identificables, obligaciones
+      deontológicas y mecanismos de responsabilidad.
+    </p>
+
+    <p>
+      En una interacción con una IA, la distribución
+      de responsabilidades puede ser mucho más compleja.
+    </p>
+
+    <p>
+      Si un chatbot ofrece una recomendación perjudicial,
+      ¿quién debe responder? ¿El desarrollador del modelo?
+      ¿La empresa que comercializa el servicio?
+      ¿La organización que lo integra en una aplicación?
+      ¿El profesional que recomienda su utilización?
+    </p>
+
+    <p>
+      La responsabilidad no puede trasladarse al usuario
+      simplemente porque haya aceptado unas condiciones
+      de uso.
+    </p>
+
+    <p>
+      Las empresas que desarrollan o comercializan
+      herramientas para el ámbito de la salud mental
+      deben asumir obligaciones proporcionales al
+      riesgo de sus productos.
+    </p>
+
+    <p>
+      Esto implica evaluación independiente, pruebas
+      de seguridad, supervisión humana cuando resulte
+      necesaria, transparencia sobre las limitaciones
+      y procedimientos para comunicar y corregir
+      incidentes.
+    </p>
+
+    <p>
+      La OMS, en sus orientaciones sobre ética y
+      gobernanza de la IA para la salud, insiste
+      en la importancia de proteger la dignidad,
+      la autonomía, los derechos humanos y la
+      responsabilidad de todos los actores implicados.
+    </p>
+
+  </section>
+
+  <section id="profesionales">
+
+    <h2>8. El papel de los psicólogos: colaboración, no sustitución</h2>
+
+    <p>
+      El desarrollo de la IA no tiene por qué representar
+      una amenaza para la psicología. Puede convertirse
+      en una herramienta complementaria si se integra
+      adecuadamente y se establecen límites claros.
+    </p>
+
+    <p>
+      Algunas aplicaciones potenciales incluyen:
+    </p>
+
+    <ul>
+      <li>Facilitar información general sobre salud mental.</li>
+      <li>Ayudar a organizar pensamientos antes de una consulta.</li>
+      <li>Ofrecer ejercicios educativos de reflexión y autocuidado.</li>
+      <li>Facilitar recursos de orientación y prevención.</li>
+      <li>Apoyar determinadas tareas administrativas.</li>
+      <li>Contribuir a la investigación y formación profesional.</li>
+    </ul>
+
+    <p>
+      Sin embargo, la utilización de estas herramientas
+      en entornos profesionales debe estar sometida
+      a criterios de seguridad, validación científica,
+      protección de datos y supervisión adecuada.
+    </p>
+
+    <p>
+      La tecnología puede ampliar determinadas capacidades
+      de los profesionales, pero no debería eliminar
+      el juicio clínico ni la responsabilidad humana.
+    </p>
+
+    <p>
+      El futuro más razonable no tiene por qué ser
+      una competición entre psicólogos y algoritmos.
+      Puede ser un modelo de colaboración en el que
+      cada uno desempeñe funciones diferentes.
+    </p>
+
+  </section>
+
+  <section id="principios">
+
+    <h2>9. Hacia un uso ético de la IA en salud mental</h2>
+
+    <p>
+      El debate no debería limitarse a decidir si
+      las personas pueden o no hablar de sus emociones
+      con una inteligencia artificial.
+    </p>
+
+    <p>
+      La cuestión es establecer condiciones que
+      permitan aprovechar sus posibilidades sin
+      comprometer los derechos, la seguridad y la
+      autonomía de los usuarios.
+    </p>
+
+    <div class="principle">
+      <strong>1. Transparencia.</strong>
+      La herramienta debe identificarse claramente
+      como inteligencia artificial y explicar sus
+      capacidades y limitaciones.
+    </div>
+
+    <div class="principle">
+      <strong>2. Privacidad.</strong>
+      Los datos emocionales y psicológicos deben
+      recibir una protección especialmente rigurosa.
+      La recogida de información debe ser proporcional
+      y transparente.
+    </div>
+
+    <div class="principle">
+      <strong>3. Seguridad.</strong>
+      Los sistemas deben someterse a evaluaciones
+      que contemplen errores, sesgos y situaciones
+      de especial vulnerabilidad.
+    </div>
+
+    <div class="principle">
+      <strong>4. Supervisión humana.</strong>
+      Las decisiones clínicas relevantes deben
+      permanecer bajo responsabilidad de profesionales
+      cualificados.
+    </div>
+
+    <div class="principle">
+      <strong>5. Autonomía.</strong>
+      La IA debe ayudar a las personas a desarrollar
+      su capacidad de reflexión, no fomentar la
+      dependencia emocional o la pérdida de criterio.
+    </div>
+
+    <div class="principle">
+      <strong>6. Justicia y accesibilidad.</strong>
+      El desarrollo debe considerar diferentes
+      contextos sociales, culturales y personales.
+    </div>
+
+    <div class="principle">
+      <strong>7. Responsabilidad.</strong>
+      Los desarrolladores y proveedores deben
+      responder por el diseño, funcionamiento,
+      supervisión y riesgos previsibles de sus sistemas.
+    </div>
+
+    <div class="principle">
+      <strong>8. Evidencia científica.</strong>
+      Las afirmaciones sobre eficacia psicológica
+      deben estar respaldadas por estudios adecuados,
+      no únicamente por testimonios o experiencias
+      individuales.
+    </div>
+
+  </section>
+
+  <section id="futuro">
+
+    <h2>10. El futuro del acompañamiento emocional: ¿qué sociedad queremos construir?</h2>
+
+    <p>
+      La utilización de inteligencia artificial
+      como confidente emocional plantea una cuestión
+      que va mucho más allá de la capacidad técnica
+      de los algoritmos.
+    </p>
+
+    <p>
+      Nos obliga a reflexionar sobre el significado
+      de la confianza, la intimidad, la empatía
+      y las relaciones humanas en una sociedad
+      cada vez más mediada por tecnologías digitales.
+    </p>
+
+    <p>
+      Si una persona encuentra en una IA un espacio
+      donde expresar emociones que no se atreve
+      a compartir con nadie, quizá debamos preguntarnos
+      también qué está ocurriendo en nuestro entorno
+      social y en nuestros sistemas de atención.
+    </p>
+
+    <p>
+      La popularidad de estas herramientas puede
+      reflejar no solamente el progreso tecnológico,
+      sino también necesidades humanas que no siempre
+      están siendo atendidas adecuadamente.
+    </p>
+
+    <p>
+      La soledad, las dificultades para acceder
+      a profesionales, el miedo al juicio social
+      y la falta de espacios de escucha no desaparecen
+      por incorporar algoritmos conversacionales.
+    </p>
+
+    <p>
+      La tecnología puede ofrecer nuevas vías de
+      acceso a la información y al apoyo, pero
+      no debería convertirse en una excusa para
+      reducir la inversión en servicios de salud
+      mental o sustituir las relaciones de cuidado
+      por interacciones automatizadas.
+    </p>
+
+    <div class="conclusion">
+
+      <h2>La reflexión de OWIAT</h2>
+
+      <p>
+        La inteligencia artificial puede ayudarnos
+        a poner palabras a nuestras emociones,
+        ordenar pensamientos y explorar nuevas
+        perspectivas. Puede ser una herramienta
+        útil, accesible y complementaria.
+      </p>
+
+      <p>
+        Pero debemos evitar confundir una respuesta
+        convincente con una comprensión humana,
+        la disponibilidad permanente con el
+        compromiso y la simulación de empatía
+        con una relación terapéutica.
+      </p>
+
+      <p>
+        El verdadero desafío ético no consiste
+        en impedir que la inteligencia artificial
+        participe en nuestras conversaciones
+        emocionales, sino en garantizar que su
+        utilización respete la dignidad, la
+        privacidad y la autonomía de las personas.
+      </p>
+
+      <p>
+        No deberíamos preguntarnos únicamente
+        hasta dónde puede llegar la inteligencia
+        artificial en el ámbito psicológico.
+        También debemos preguntarnos qué límites
+        estamos dispuestos a establecer para
+        proteger aquello que nos hace humanos.
+      </p>
+
+      <p>
+        <strong>
+          La IA puede aprender a responder a nuestras
+          emociones. La responsabilidad de cuidar
+          de las personas sigue siendo nuestra.
+        </strong>
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="sources">
+
+    <h2>Referencias y documentación</h2>
+
+    <p>
+      Este análisis toma como referencia documentos
+      institucionales y literatura académica sobre
+      inteligencia artificial, ética y salud mental.
+    </p>
+
+    <ol>
+      <li>
+        <strong>Organización Mundial de la Salud (2024).</strong>
+        <em>Ética y gobernanza de la inteligencia artificial
+        para la salud: orientaciones sobre grandes modelos
+        multimodales.</em>
+        <br>
+        <a href="https://www.who.int/es/news-room/18-01-2024-who-releases-ai-ethics-and-governance-guidance-for-large-multi-modal-models"
+           target="_blank" rel="noopener noreferrer">
+          Consultar documento de la OMS
+        </a>
+      </li>
+
+      <li>
+        <strong>American Psychological Association (2025).</strong>
+        <em>Health Advisory on the Use of Generative AI
+        Chatbots and Wellness Applications for Mental Health.</em>
+        <br>
+        <a href="https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-chatbots-wellness-apps"
+           target="_blank" rel="noopener noreferrer">
+          Consultar el aviso de la APA
+        </a>
+      </li>
+
+      <li>
+        <strong>JMIR Mental Health (2025).</strong>
+        <em>Exploring the Ethical Challenges of Conversational
+        AI in Mental Health Care: Scoping Review.</em>
+        <br>
+        <a href="https://mental.jmir.org/2025/1/e60432/"
+           target="_blank" rel="noopener noreferrer">
+          Consultar revisión académica
+        </a>
+      </li>
+
+      <li>
+        <strong>Organización Mundial de la Salud (2021).</strong>
+        <em>Ethics and Governance of Artificial Intelligence
+        for Health.</em>
+        <br>
+        <a href="https://www.who.int/publications/i/item/9789240029200"
+           target="_blank" rel="noopener noreferrer">
+          Consultar documento
+        </a>
+      </li>
+
+    </ol>
+
+    <p>
+      <small>
+        Nota: Este artículo tiene carácter divulgativo
+        y de análisis ético. No constituye asesoramiento
+        psicológico ni sanitario y no sustituye la
+        evaluación o intervención de profesionales
+        cualificados.
+      </small>
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <div>
+    <strong>OWIAT</strong>
+    <p>
+      Observatorio de Inteligencia Artificial y Tecnología.
+      Análisis, reflexión y pensamiento crítico sobre
+      el impacto de la inteligencia artificial en la sociedad.
+    </p>
+    <p>© OWIAT · Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
