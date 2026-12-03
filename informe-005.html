@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informe analítico bilingüe sobre los avances de IA en criptografía poscuántica, los riesgos reales para Internet y la migración recomendada.">
+<meta name="keywords" content="criptografía poscuántica, IA, Anthropic, ML-KEM, ML-DSA, NIST, NSA, TLS, ciberseguridad">
+<meta property="og:title" content="Criptografía de Internet ante avances de la IA | OWIAT">
+<meta property="og:description" content="Análisis bilingüe de los hallazgos teóricos, los riesgos criptográficos y la transición poscuántica.">
+<meta property="og:type" content="article">
+<title>Criptografía de Internet ante avances de la IA | OWIAT</title>
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#172033;--muted:#5d687b;--line:#dce2ec;--accent:#2457a7;--accent2:#0e766e;--soft:#edf3fc;--warn:#fff6e5;--warnline:#e9c77c;--max:1100px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(130deg,#102746,#1e4b7f);color:#fff;padding:42px 22px 34px}
+.hero,.wrap{max-width:var(--max);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:700;opacity:.8}
+h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.12;margin:.55rem 0 1rem;max-width:900px}
+.deck{font-size:1.12rem;max-width:850px;color:#e5edf8}
+.meta{display:flex;flex-wrap:wrap;gap:12px 22px;color:#d4e0f1;font-size:.9rem;margin-top:20px}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navinner{max-width:var(--max);margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.back{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:8px;font-weight:650;cursor:pointer;text-decoration:none}
+button.active{background:var(--accent);border-color:var(--accent);color:white}
+.back{background:var(--soft);border-color:#c9d8ee;color:#173f79}
+main{max-width:var(--max);margin:28px auto;padding:0 20px 56px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,42px);box-shadow:0 8px 28px rgba(20,35,60,.05)}
+h2{font-size:1.65rem;line-height:1.25;margin:2.1rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.15rem;margin:1.45rem 0 .45rem}
+p{margin:.65rem 0}ul,ol{padding-left:1.35rem}li{margin:.35rem 0}
+.lead{font-size:1.08rem;color:#29364d}
+.callout{padding:17px 19px;border-radius:10px;background:var(--soft);border-left:4px solid var(--accent);margin:1.2rem 0}
+.caution{background:var(--warn);border-left-color:var(--warnline)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.kpi{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi strong{display:block;font-size:1.1rem;color:var(--accent)}
+.kpi span{font-size:.88rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+th{background:#f0f4fa}
+.tablewrap{overflow-x:auto}
+.timeline{border-left:3px solid #c8d6ea;margin:20px 0 20px 9px;padding-left:22px}
+.event{position:relative;margin:0 0 18px}
+.event:before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid white;box-shadow:0 0 0 1px #b8cbe4}
+.date{font-weight:800;color:var(--accent);font-size:.9rem}
+.diagram{background:#f8fafd;border:1px solid var(--line);padding:12px;border-radius:10px;overflow-x:auto;margin:1rem 0}
+.diagram pre{white-space:pre-wrap;font: .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.small{font-size:.88rem;color:var(--muted)}
+.sources a{color:var(--accent);overflow-wrap:anywhere}
+footer{max-width:var(--max);margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:.88rem}
+.lang{display:none}.lang.show{display:block}
+.toc{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:15px 20px;margin:20px 0}
+.toc a{color:var(--accent);text-decoration:none}.toc a:hover{text-decoration:underline}
+.badge{display:inline-block;background:#e8f0fb;color:#204e8c;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:750}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}.navinner{align-items:flex-start}.paper{padding:20px 16px}table{font-size:.86rem}}
+@media print{nav.top,.back,button{display:none!important}body{background:white}.paper{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}}
+</style>
+<script>
+function setLang(lang){
+ document.querySelectorAll('.lang').forEach(el=>el.classList.toggle('show',el.dataset.lang===lang));
+ document.querySelectorAll('[data-switch]').forEach(b=>b.classList.toggle('active',b.dataset.switch===lang));
+ document.documentElement.lang=lang;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">OWIAT · Informe analítico</div>
+  <h1>Criptografía de Internet ante los avances de la inteligencia artificial</h1>
+  <div class="deck">Qué se ha descubierto, qué sistemas podrían verse afectados y por qué la migración poscuántica debe acelerarse sin confundir un avance teórico con una ruptura práctica.</div>
+  <div class="meta"><span>3 de diciembre de 2026</span><span>Lectura estimada: 12–15 minutos</span><span>Edición bilingüe · ES / EN</span></div>
+ </div>
+</header>
+<nav class="top">
+ <div class="navinner">
+  <div class="brand">OWIAT</div>
+  <div class="controls">
+   <button class="active" data-switch="es" onclick="setLang('es')">Español</button>
+   <button data-switch="en" onclick="setLang('en')">English</button>
+   <a class="back" href="https://owiat.github.io/">← Volver al índice / Back to index</a>
+  </div>
+ </div>
+</nav>
+<main>
+<article class="paper">
+<section class="lang show" data-lang="es">
+ <p class="lead">La advertencia conjunta de organismos estadounidenses y grandes empresas tecnológicas no significa que el cifrado de Internet haya sido roto. El mensaje es más preciso: nuevos resultados teóricos asistidos por IA han reabierto preguntas sobre el margen de seguridad a largo plazo de ciertos diseños poscuánticos, mientras la futura computación cuántica sigue siendo la razón principal para modernizar la criptografía.</p>
+ <div class="kpis">
+  <div class="kpi"><strong>Sin ruptura práctica demostrada</strong><span>El material citado no acredita que los estándares desplegados hayan sido comprometidos.</span></div>
+  <div class="kpi"><strong>ML-KEM y ML-DSA</strong><span>Los esquemas poscuánticos basados en retículos estructurados están en el centro del debate.</span></div>
+  <div class="kpi"><strong>Migración prioritaria</strong><span>Inventariar, priorizar datos sensibles y diseñar cripto-agilidad.</span></div>
+ </div>
+ <div class="callout caution"><strong>Nota de lectura:</strong> Este informe organiza y analiza la información facilitada para esta publicación. Algunas afirmaciones sobre anuncios, fechas, documentos y declaraciones de noviembre–diciembre de 2026 se presentan como datos atribuidos a las fuentes citadas en el material. Cuando no existe un enlace directo o una publicación técnica identificable, se indica como información pendiente de verificación independiente. No debe interpretarse como una alerta de que el cifrado actual haya sido quebrado.</div>
+ <div class="toc"><strong>Contenido</strong><ol>
+  <li><a href="#es-resumen">Resumen ejecutivo</a></li><li><a href="#es-tecnico">El avance técnico atribuido a Anthropic</a></li><li><a href="#es-sistemas">Sistemas y criptosistemas afectados</a></li><li><a href="#es-ia">IA clásica frente a computación cuántica</a></li><li><a href="#es-declaraciones">Gobiernos y empresas</a></li><li><a href="#es-plazos">Estándares y plazos</a></li><li><a href="#es-riesgos">Riesgos e incertidumbres</a></li><li><a href="#es-crono">Cronología</a></li><li><a href="#es-actores">Actores y flujo de riesgos</a></li><li><a href="#es-fuentes">Comparación de fuentes</a></li><li><a href="#es-conclusion">Conclusión</a></li>
+ </ol></div>
+
+ <h2 id="es-resumen">1. Resumen ejecutivo</h2>
+ <p>A finales de 2026, la NSA y otras entidades estadounidenses, junto con grandes compañías tecnológicas, instaron a acelerar la transición hacia la criptografía poscuántica (PQC). El llamamiento se produjo después de que Anthropic divulgara resultados matemáticos asistidos por Claude: un nuevo algoritmo cuántico de complejidad cuasi-polynomial para determinadas familias de problemas de retículos estructurados, en particular Module-LWE y Module-SIS, que están relacionados con los estándares NIST ML-KEM y ML-DSA.</p>
+ <p>La importancia del resultado es principalmente teórica. Según las valoraciones recogidas en el material de referencia, el algoritmo necesitaría recursos cuánticos extraordinarios y no permite atacar de forma práctica las implementaciones desplegadas. El comunicado conjunto de organismos estadounidenses habría señalado expresamente que los avances no constituyen una amenaza inmediata y generalizada.</p>
+ <p>La conclusión operativa no es abandonar de inmediato los sistemas actuales ni asumir que los datos están expuestos. Es acelerar una transición que ya estaba en marcha: identificar dónde se usa criptografía, priorizar la información que debe permanecer confidencial durante muchos años y asegurar que los sistemas puedan sustituir sus algoritmos sin rediseños traumáticos.</p>
+
+ <h2 id="es-tecnico">2. El avance técnico atribuido a Anthropic: IA y criptografía poscuántica</h2>
+ <p>El material sitúa en noviembre de 2026 la publicación por Anthropic de cuatro trabajos científicos alojados en GitHub, que describirían hallazgos matemáticos asistidos por Claude. El resultado más destacado sería un algoritmo cuántico de complejidad cuasi-polynomial para problemas de retículos estructurados, especialmente Module-LWE y Module-SIS.</p>
+ <p>Estos problemas están relacionados con dos estándares poscuánticos del NIST:</p>
+ <ul><li><strong>ML-KEM:</strong> mecanismo de encapsulación de claves, estandarizado en FIPS 203 y derivado de CRYSTALS-Kyber.</li><li><strong>ML-DSA:</strong> esquema de firma digital, estandarizado en FIPS 204 y derivado de CRYSTALS-Dilithium.</li></ul>
+ <p>El hallazgo, tal como se describe, mejora el análisis asintótico de ciertos problemas matemáticos. Eso no equivale a disponer de un procedimiento práctico para recuperar claves o falsificar firmas. La brecha entre una mejora teórica y un ataque realizable depende de parámetros, recursos físicos, corrección de errores y escala del ordenador cuántico.</p>
+ <div class="callout"><strong>Lectura técnica:</strong> la IA habría contribuido a encontrar o desarrollar una idea matemática. La ejecución del algoritmo descrito seguiría requiriendo computación cuántica a gran escala. Por tanto, no es correcto resumir el episodio como «un chatbot rompió el cifrado».</div>
+ <p>El material también atribuye al Cryptography Incident Review Group (CIRG) una evaluación según la cual el esfuerzo requerido sería muy superior al de ataques que ya se consideran impracticables. La identificación exacta de los cuatro artículos, sus autores, versiones y parámetros debe enlazarse a los repositorios originales antes de presentar esas referencias como bibliografía académica cerrada.</p>
+
+ <h2 id="es-sistemas">3. Sistemas y criptosistemas afectados: ¿qué debemos cambiar?</h2>
+ <p>El análisis atribuye el resultado específicamente a problemas de retículos estructurados relacionados con ML-KEM y ML-DSA. No afirma que el descubrimiento haya roto RSA, ECC o AES. Conviene separar tres capas: los algoritmos matemáticos, los protocolos que los utilizan y los dispositivos donde se implementan.</p>
+ <div class="tablewrap"><table><thead><tr><th>Área</th><th>Uso habitual</th><th>Lectura del hallazgo</th><th>Prioridad de migración</th></tr></thead><tbody>
+ <tr><td>Intercambio de claves: TLS, SSH, VPN/IPsec</td><td>RSA en usos heredados y ECDH/ECDHE en muchos despliegues; adopción progresiva de KEM poscuánticos o híbridos.</td><td>El resultado descrito se relaciona con ML-KEM y problemas de retículos; no demuestra que las sesiones TLS/SSH/VPN actuales hayan sido descifradas.</td><td>Alta, especialmente en servicios que protegen datos de larga vida.</td></tr>
+ <tr><td>Firmas digitales y PKI</td><td>Certificados X.509, firma de código, autenticación y firma de documentos mediante RSA o ECDSA, entre otros.</td><td>ML-DSA está relacionado con Module-SIS. No se aporta evidencia de que las firmas RSA/ECDSA actuales hayan sido falsificadas.</td><td>Alta para raíces de confianza, certificados, firmware y cadenas de suministro.</td></tr>
+ <tr><td>Cifrado simétrico</td><td>AES y ChaCha20 para proteger datos.</td><td>No se describe un nuevo ataque de IA contra AES completo o ChaCha20. Grover es una consideración cuántica distinta.</td><td>Revisar tamaños de clave y políticas; no confundirlo con el hallazgo sobre retículos.</td></tr>
+ <tr><td>Hardware y firmware</td><td>TPM, HSM, routers, tarjetas inteligentes y firma de firmware.</td><td>El reto principal es que algunos equipos son difíciles de actualizar o sustituir.</td><td>Muy alta en activos de larga vida y sistemas sin soporte.</td></tr>
+ </tbody></table></div>
+ <h3>Protocolos y capas de confianza</h3>
+ <p>TLS 1.3, SSH y VPN/IPsec no son algoritmos criptográficos únicos: son protocolos que negocian o utilizan mecanismos de intercambio de claves, cifrado y autenticación. La migración debe comprobar las suites negociadas, bibliotecas criptográficas, certificados, autoridades de certificación, dispositivos intermedios y sistemas de gestión. Una actualización del protocolo no garantiza por sí sola que toda la cadena sea poscuántica.</p>
+ <h3>Una precisión importante sobre estándares</h3>
+ <p>FIPS 203 especifica ML-KEM; FIPS 204 especifica ML-DSA; FIPS 205 especifica SLH-DSA, una familia de firmas basada en hashes. FIPS 202 define SHA-3 y SHAKE: es un estándar de funciones hash, no el estándar de intercambio de claves poscuántico. Esta distinción evita confundir las piezas de una arquitectura criptográfica.</p>
+ <p>Los sistemas RSA y ECC afrontan además el riesgo futuro de un ordenador cuántico suficientemente potente que ejecute Shor. Ese riesgo es distinto del nuevo análisis teórico sobre retículos. En consecuencia, la transición debe contemplar tanto la sustitución de mecanismos clásicos vulnerables a Shor como la evaluación continua de los propios algoritmos poscuánticos.</p>
+
+ <h2 id="es-ia">4. IA clásica frente a computación cuántica</h2>
+ <div class="tablewrap"><table><thead><tr><th>Dimensión</th><th>IA clásica</th><th>Computación cuántica</th></tr></thead><tbody>
+ <tr><td>Plataforma</td><td>Modelos ejecutados en hardware convencional.</td><td>Procesadores cuánticos que explotan estados y operaciones cuánticas.</td></tr>
+ <tr><td>Contribución o riesgo</td><td>Acelerar investigación, encontrar patrones, proponer pruebas o nuevos algoritmos.</td><td>Ejecutar algoritmos como Shor o Grover y cambiar la complejidad de ciertos problemas.</td></tr>
+ <tr><td>Relación con este caso</td><td>La IA habría ayudado a descubrir una estrategia matemática.</td><td>La estrategia descrita es cuántica y necesitaría recursos cuánticos para ejecutarse.</td></tr>
+ <tr><td>Impacto demostrado</td><td>No se describe un ataque clásico efectivo contra RSA/ECC o AES completo.</td><td>No se indica que exista hoy un ordenador cuántico capaz de ejecutar a escala criptográfica los ataques relevantes.</td></tr>
+ </tbody></table></div>
+ <p>Shor amenaza, en principio, los fundamentos matemáticos de RSA y ECC cuando exista un ordenador cuántico tolerante a fallos de escala suficiente. Grover ofrece una aceleración cuadrática para búsqueda no estructurada y afecta de forma diferente a la seguridad simétrica. Ninguno de estos conceptos debe confundirse con el resultado sobre Module-LWE y Module-SIS.</p>
+ <p>La IA puede reducir el tiempo necesario para explorar ideas criptanalíticas, pero no convierte automáticamente una propuesta matemática en un ataque ejecutable. El caso descrito es precisamente un ejemplo de esa separación.</p>
+
+ <h2 id="es-declaraciones">5. Declaraciones oficiales de Estados Unidos y empresas</h2>
+ <h3>Gobierno de Estados Unidos</h3>
+ <p>Según el material, el 2 de diciembre de 2026 la NSA publicó un aviso que atribuía a empresas de IA de frontera la divulgación responsable al gobierno estadounidense de descubrimientos recientes que afectan a la seguridad de algunos sistemas criptográficos. La NSA habría subrayado la importancia de la amenaza a largo plazo y el riesgo de que adversarios almacenen hoy datos cifrados para intentar descifrarlos en el futuro.</p>
+ <p>En paralelo, NSA, CISA y la Oficina del Director Nacional de Ciberseguridad (ONCD) habrían indicado que los avances recientes no constituyen una amenaza inmediata y generalizada, aunque justifican acelerar la modernización de la infraestructura digital. El matiz es esencial: urgencia de preparación no equivale a emergencia de descifrado generalizado.</p>
+ <h3>Empresas tecnológicas</h3>
+ <p>El texto de referencia atribuye a Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle una declaración conjunta del 2 de diciembre, respaldando la guía gubernamental y la adopción de los algoritmos de los estándares PQC del NIST. También recoge comentarios públicos de Cloudflare sobre la urgencia de migrar y la naturaleza teórica del hallazgo.</p>
+ <h3>Posición del Reino Unido</h3>
+ <p>El material atribuye al NCSC británico una valoración del 1 de diciembre de 2026: el avance es teóricamente significativo, pero no representa una amenaza práctica para ML-KEM y ML-DSA tal como están desplegados; los recursos requeridos serían enormes. Su recomendación de continuar la preparación para PQC no habría cambiado.</p>
+ <div class="callout caution"><strong>Precaución con las citas:</strong> las frases entrecomilladas en el texto de origen deben contrastarse con el comunicado o publicación original y enlazarse antes de usarse como citas literales. Esta página conserva su sentido general, pero no convierte extractos sin URL verificable en citas documentales certificadas.</div>
+
+ <h2 id="es-plazos">6. Estándares y plazos de migración a PQC</h2>
+ <h3>NIST y Estados Unidos</h3>
+ <p>El NIST publicó en agosto de 2024 sus primeros estándares finales de criptografía poscuántica, entre ellos ML-KEM, ML-DSA y SLH-DSA. El material aportado menciona además NISTIR 8547, fechado el 27 de octubre de 2026, y una Orden Ejecutiva 14412 de junio de 2026 que habría acelerado determinados hitos federales: migración de mecanismos de establecimiento de claves hacia 2030 y de firmas hacia 2031. Estas fechas y el alcance jurídico de la orden deben enlazarse a sus documentos oficiales para su uso normativo.</p>
+ <h3>NCSC del Reino Unido</h3>
+ <p>El texto de referencia sitúa en marzo de 2025 una guía del NCSC con hitos de inventario y planificación para 2028, migración de servicios críticos para 2031 y finalización general para 2035. El calendario debe leerse como hoja de ruta de preparación y no como una fecha universal aplicable automáticamente a todas las organizaciones.</p>
+ <h3>Medidas prácticas</h3>
+ <ul><li>Crear un inventario de algoritmos, certificados, claves, bibliotecas, protocolos, HSM, TPM, firmware y dependencias externas.</li><li>Clasificar la información según su sensibilidad y el tiempo durante el que debe seguir siendo confidencial.</li><li>Priorizar activos de larga vida, sistemas expuestos y equipos difíciles de actualizar.</li><li>Probar implementaciones PQC e híbridas, verificando interoperabilidad, rendimiento, tamaños de claves y firmas.</li><li>Incorporar cripto-agilidad: capacidad de cambiar algoritmos y parámetros sin reconstruir toda la plataforma.</li><li>Exigir soporte PQC y una hoja de ruta de actualización en nuevas compras de hardware y servicios.</li></ul>
+ <p>La expresión <em>harvest now, decrypt later</em> describe la recolección de tráfico cifrado hoy con la esperanza de descifrarlo en el futuro. Afecta especialmente a secretos con una vida útil prolongada: datos personales, propiedad intelectual, información diplomática, registros financieros y secretos industriales.</p>
+
+ <h2 id="es-riesgos">7. Riesgos reales, incertidumbres y escenarios plausibles</h2>
+ <h3>Lo que puede afirmarse con prudencia</h3>
+ <ul><li>El material no demuestra que RSA, ECC, AES, ML-KEM o ML-DSA hayan sido quebrados en implementaciones reales.</li><li>El hallazgo descrito se refiere a una mejora teórica para problemas de retículos estructurados y requiere computación cuántica.</li><li>La transición PQC ya estaba justificada por el riesgo futuro de la computación cuántica y por la necesidad de proteger datos de larga duración.</li><li>Los riesgos inmediatos de seguridad siguen incluyendo errores de implementación, robo de credenciales, vulnerabilidades de software, mala gestión de claves y espionaje convencional.</li></ul>
+ <h3>Escenarios</h3>
+ <p><strong>Optimista:</strong> los estándares actuales mantienen márgenes suficientes; la migración se completa gradualmente y la investigación diversifica las familias de algoritmos para evitar dependencias excesivas.</p>
+ <p><strong>Intermedio:</strong> nuevos resultados teóricos reducen márgenes de seguridad o exigen ajustes de parámetros. La industria opera durante años con sistemas clásicos, híbridos y poscuánticos, con costes de compatibilidad y renovación de equipos.</p>
+ <p><strong>De alto impacto:</strong> una futura mejora algorítmica y/o un ordenador cuántico tolerante a fallos alcanza capacidad práctica antes de que se complete la migración. Podrían quedar expuestos datos cifrados previamente almacenados. El material no aporta evidencia de que este escenario sea inminente.</p>
+ <h3>Incertidumbres abiertas</h3>
+ <p>No se detallan públicamente, en el material facilitado, todos los parámetros técnicos del algoritmo, su coste físico estimado, el alcance exacto de los sistemas afectados ni el contenido completo de los cuatro artículos atribuidos a Anthropic. Tampoco se ofrecen cifras verificables del coste global de migración. Por ello, cualquier estimación económica o predicción de fecha debe tratarse como hipótesis, no como hecho confirmado.</p>
+
+ <h2 id="es-crono">8. Cronología de eventos relevantes</h2>
+ <div class="timeline">
+  <div class="event"><div class="date">Agosto de 2024</div><div>NIST publica los primeros estándares finales PQC, incluidos ML-KEM y ML-DSA.</div></div>
+  <div class="event"><div class="date">Marzo de 2025</div><div>El NCSC del Reino Unido publica una hoja de ruta de preparación y migración PQC, según el material de referencia.</div></div>
+  <div class="event"><div class="date">Junio de 2025</div><div>El texto sitúa en este periodo la NSM-10 de Estados Unidos y su objetivo federal de migración.</div></div>
+  <div class="event"><div class="date">27 de octubre de 2026</div><div>Fecha atribuida a NISTIR 8547 y a orientaciones adicionales de transición.</div></div>
+  <div class="event"><div class="date">16 de noviembre de 2026</div><div>Anthropic comparte resultados matemáticos sobre retículos estructurados con criptógrafos, según el texto.</div></div>
+  <div class="event"><div class="date">30 de noviembre de 2026</div><div>Reuters y The Guardian informan del avance y de sus posibles implicaciones teóricas.</div></div>
+  <div class="event"><div class="date">1 de diciembre de 2026</div><div>Cloudflare y el NCSC publican valoraciones que destacan el carácter teórico y la ausencia de impacto práctico inmediato.</div></div>
+  <div class="event"><div class="date">2 de diciembre de 2026</div><div>NSA, CISA y ONCD emiten orientaciones; ocho empresas tecnológicas respaldan la aceleración de la migración.</div></div>
+  <div class="event"><div class="date">3 de diciembre de 2026</div><div>Se amplía el debate público sobre la relación entre IA, computación cuántica y seguridad de Internet.</div></div>
+ </div>
+
+ <h2 id="es-actores">9. Diagrama de actores y riesgos</h2>
+ <p>El esquema resume las relaciones descritas en el informe. La flecha entre IA y criptografía representa asistencia a la investigación matemática, no una capacidad demostrada de descifrado directo.</p>
+ <div class="diagram"><pre>
+LABORATORIOS DE IA
+(Anthropic y otros)
+       │ hallazgos matemáticos asistidos por IA
+       ▼
+AGENCIAS PÚBLICAS ───────────────► INDUSTRIA TECNOLÓGICA
+(NSA · CISA · ONCD)                 (proveedores, redes, plataformas)
+       │                                  │
+       ▼                                  │ adopción y despliegue
+ESTÁNDARES Y EVALUACIÓN ◄─────────────────┘
+(NIST · NCSC · revisión criptográfica)
+       │
+       ▼
+MIGRACIÓN Y CRIPTO-AGILIDAD
+(ML-KEM · ML-DSA · SLH-DSA · diseños híbridos)
+
+FUENTES DE RIESGO
+• IA clásica: acelera la investigación y la búsqueda de nuevos algoritmos.
+• Computación cuántica futura: podría ejecutar Shor/Grover a escala relevante.
+• Adversarios: recopilan hoy datos cifrados para intentar descifrarlos después.
+       │
+       ▼
+ACTIVOS A PROTEGER: TLS · SSH · VPN/IPsec · PKI · firmware · HSM · datos almacenados
+ </pre></div>
+
+ <h2 id="es-fuentes">10. Cuadro comparativo de fuentes</h2>
+ <div class="tablewrap"><table><thead><tr><th>Fuente</th><th>Fecha indicada</th><th>Tipo / peso</th><th>Contribución resumida</th></tr></thead><tbody>
+ <tr><td>NSA</td><td>2 dic. 2026</td><td>Organismo oficial</td><td>Divulgación responsable de descubrimientos que afectarían a la seguridad de algunos sistemas criptográficos; énfasis en acelerar la migración.</td></tr>
+ <tr><td>NSA / CISA / ONCD</td><td>2 dic. 2026</td><td>Declaración conjunta oficial</td><td>Los avances no representarían una amenaza inmediata y generalizada, pero justifican modernizar la infraestructura.</td></tr>
+ <tr><td>NIST / NISTIR 8547</td><td>27 oct. 2026</td><td>Organismo de estándares</td><td>Orientación y planificación para la transición a criptografía poscuántica, según el material aportado.</td></tr>
+ <tr><td>NCSC (Reino Unido)</td><td>1 dic. 2026</td><td>Organismo oficial</td><td>Caracteriza el resultado como teórico y mantiene la recomendación de prepararse para PQC.</td></tr>
+ <tr><td>Anthropic</td><td>nov. 2026</td><td>Laboratorio de IA / publicaciones técnicas</td><td>Trabajos matemáticos asistidos por Claude sobre problemas de retículos estructurados.</td></tr>
+ <tr><td>Cloudflare</td><td>1 dic. 2026</td><td>Empresa / análisis técnico</td><td>Insiste en que la investigación descrita no compromete los sistemas desplegados y respalda la migración.</td></tr>
+ <tr><td>OpenAI y otras siete tecnológicas</td><td>2 dic. 2026</td><td>Declaración empresarial conjunta</td><td>Apoyo a la orientación gubernamental y a la adopción de estándares PQC del NIST.</td></tr>
+ <tr><td>CIRG</td><td>30 nov. 2026</td><td>Revisión técnica independiente</td><td>Evaluación crítica de la complejidad y de la distancia entre el algoritmo teórico y un ataque práctico.</td></tr>
+ <tr><td>Reuters / The Guardian</td><td>30 nov. 2026</td><td>Prensa</td><td>Contextualización pública del hallazgo y de sus implicaciones a largo plazo.</td></tr>
+ <tr><td>The Hacker News</td><td>3 dic. 2026</td><td>Medio especializado</td><td>Recopila las declaraciones y reacciones de organismos y empresas.</td></tr>
+ </tbody></table></div>
+ <p class="small">La tabla refleja la atribución y caracterización incluidas en el material de partida. Para publicación definitiva, conviene añadir enlaces directos a cada comunicado, informe, artículo científico y análisis independiente. La fiabilidad institucional no sustituye la comprobación de la cita exacta ni de su contexto.</p>
+
+ <h2 id="es-conclusion">11. Conclusión</h2>
+ <p>La lectura conjunta de los hechos descritos conduce a una conclusión equilibrada: los avances asistidos por IA pueden acelerar la investigación criptográfica y descubrir límites teóricos que antes no se habían identificado, pero eso no significa que un modelo de IA haya roto el cifrado de Internet. El algoritmo atribuido a Anthropic es cuántico y, de acuerdo con las valoraciones recogidas, está muy lejos de convertirse en un ataque práctico contra los sistemas desplegados.</p>
+ <p>La respuesta sensata es mantener y acelerar la transición poscuántica: inventariar activos, proteger primero los datos con larga vida útil, probar estándares NIST, adoptar cripto-agilidad y sustituir equipos que no puedan actualizarse. La urgencia es estratégica y de planificación, no motivo para el pánico.</p>
+ <div class="callout"><strong>Idea central:</strong> la IA puede acelerar el descubrimiento de nuevas matemáticas; la computación cuántica es la tecnología que podría hacer ejecutables ciertos ataques. La seguridad futura depende de una migración bien planificada, verificable y continua.</div>
+ <p class="small">Fin del informe · OWIAT · <a href="https://owiat.github.io/">Volver al índice</a></p>
+</section>
+
+<section class="lang" data-lang="en">
+ <p class="lead">The joint warning from U.S. agencies and major technology companies does not mean that Internet encryption has been broken. The message is more specific: new AI-assisted theoretical results have raised questions about the long-term security margin of certain post-quantum designs, while future quantum computing remains the main reason to modernize cryptography.</p>
+ <div class="kpis">
+  <div class="kpi"><strong>No practical break demonstrated</strong><span>The supplied material does not establish that deployed standards have been compromised.</span></div>
+  <div class="kpi"><strong>ML-KEM and ML-DSA</strong><span>Structured-lattice-based post-quantum schemes are at the center of the discussion.</span></div>
+  <div class="kpi"><strong>Migration is a priority</strong><span>Inventory systems, prioritize sensitive data, and build crypto-agility.</span></div>
+ </div>
+ <div class="callout caution"><strong>Editorial note:</strong> This report organizes and analyzes the information supplied for publication. Claims about announcements, dates, documents and statements from November–December 2026 are attributed to the sources named in the source material. Where a direct link or identifiable technical publication is missing, the claim should be treated as awaiting independent verification. This report is not an alert that current encryption has been broken.</div>
+ <div class="toc"><strong>Contents</strong><ol>
+  <li><a href="#en-summary">Executive summary</a></li><li><a href="#en-technical">The technical result attributed to Anthropic</a></li><li><a href="#en-systems">Affected systems and cryptosystems</a></li><li><a href="#en-ai">Classical AI versus quantum computing</a></li><li><a href="#en-statements">Government and industry statements</a></li><li><a href="#en-timeline">Standards and migration deadlines</a></li><li><a href="#en-risks">Risks and uncertainties</a></li><li><a href="#en-chronology">Timeline</a></li><li><a href="#en-actors">Actors and risk flow</a></li><li><a href="#en-sources">Source comparison</a></li><li><a href="#en-conclusion">Conclusion</a></li>
+ </ol></div>
+
+ <h2 id="en-summary">1. Executive summary</h2>
+ <p>In late 2026, the NSA and other U.S. entities, together with major technology companies, called for an accelerated transition to post-quantum cryptography (PQC). The call followed Anthropic's disclosure of mathematical results assisted by Claude: a new quantum algorithm with quasi-polynomial complexity for certain structured-lattice problem families, particularly Module-LWE and Module-SIS, which are related to the NIST standards ML-KEM and ML-DSA.</p>
+ <p>The significance of the result is primarily theoretical. According to the assessments summarized in the source material, the algorithm would require extraordinary quantum resources and does not provide a practical way to attack deployed implementations. The joint U.S. agency statement reportedly said that the advances do not constitute an immediate and widespread threat.</p>
+ <p>The operational conclusion is not to abandon current systems overnight or assume that data has been exposed. It is to accelerate a transition already underway: identify where cryptography is used, prioritize information that must remain confidential for many years, and ensure systems can replace algorithms without disruptive redesign.</p>
+
+ <h2 id="en-technical">2. The technical result attributed to Anthropic: AI and post-quantum cryptography</h2>
+ <p>The source material places the publication of four Anthropic research papers on GitHub in November 2026. They reportedly describe mathematical findings assisted by Claude. The most prominent result is said to be a quantum algorithm with quasi-polynomial complexity for structured-lattice problems, especially Module-LWE and Module-SIS.</p>
+ <p>These problems are related to two NIST post-quantum standards:</p>
+ <ul><li><strong>ML-KEM:</strong> a key-encapsulation mechanism standardized in FIPS 203 and derived from CRYSTALS-Kyber.</li><li><strong>ML-DSA:</strong> a digital-signature scheme standardized in FIPS 204 and derived from CRYSTALS-Dilithium.</li></ul>
+ <p>As described, the result improves the asymptotic analysis of certain mathematical problems. That is not equivalent to having a practical method for recovering keys or forging signatures. The gap between a theoretical improvement and an executable attack depends on parameters, physical resources, error correction and the scale of the quantum computer.</p>
+ <div class="callout"><strong>Technical interpretation:</strong> AI reportedly helped find or develop a mathematical idea. Executing the described algorithm would still require large-scale quantum computing. It is therefore inaccurate to summarize the episode as “a chatbot broke encryption.”</div>
+ <p>The source material also attributes to the Cryptography Incident Review Group (CIRG) an assessment that the required effort would be far greater than that of attacks already considered impractical. The exact identification of the four papers, their authors, versions and parameters should be linked to the original repositories before being treated as a complete academic bibliography.</p>
+
+ <h2 id="en-systems">3. Affected systems and cryptosystems: what needs to change?</h2>
+ <p>The reported result is specifically associated with structured-lattice problems related to ML-KEM and ML-DSA. It does not claim that the discovery has broken RSA, ECC or AES. Three layers should be distinguished: mathematical algorithms, protocols that use them, and the devices in which they are implemented.</p>
+ <div class="tablewrap"><table><thead><tr><th>Area</th><th>Typical use</th><th>What the finding means</th><th>Migration priority</th></tr></thead><tbody>
+ <tr><td>Key exchange: TLS, SSH, VPN/IPsec</td><td>Legacy RSA and ECDH/ECDHE in many deployments; gradual adoption of post-quantum or hybrid KEMs.</td><td>The described result relates to ML-KEM and lattice problems; it does not show that current TLS/SSH/VPN sessions have been decrypted.</td><td>High, especially for services protecting long-lived sensitive data.</td></tr>
+ <tr><td>Digital signatures and PKI</td><td>X.509 certificates, code signing, authentication and document signing using RSA or ECDSA, among others.</td><td>ML-DSA is related to Module-SIS. No evidence is provided that current RSA/ECDSA signatures have been forged.</td><td>High for trust roots, certificates, firmware and supply chains.</td></tr>
+ <tr><td>Symmetric encryption</td><td>AES and ChaCha20 for data protection.</td><td>No new AI attack on full AES or ChaCha20 is described. Grover is a separate quantum consideration.</td><td>Review key sizes and policies; do not conflate this with the lattice result.</td></tr>
+ <tr><td>Hardware and firmware</td><td>TPMs, HSMs, routers, smart cards and firmware signing.</td><td>The main challenge is that some equipment is difficult to update or replace.</td><td>Very high for long-lived assets and unsupported systems.</td></tr>
+ </tbody></table></div>
+ <h3>Protocols and trust layers</h3>
+ <p>TLS 1.3, SSH and VPN/IPsec are not single cryptographic algorithms: they are protocols that negotiate or use key-establishment, encryption and authentication mechanisms. Migration must check negotiated cipher suites, cryptographic libraries, certificates, certificate authorities, middleboxes and management systems. Updating a protocol alone does not guarantee that the entire chain is post-quantum.</p>
+ <h3>An important standards clarification</h3>
+ <p>FIPS 203 specifies ML-KEM; FIPS 204 specifies ML-DSA; FIPS 205 specifies SLH-DSA, a hash-based signature family. FIPS 202 defines SHA-3 and SHAKE: it is a hash-function standard, not the post-quantum key-establishment standard. This distinction helps avoid confusing the components of a cryptographic architecture.</p>
+ <p>RSA and ECC also face the future risk of a sufficiently powerful quantum computer running Shor's algorithm. That risk is distinct from the new theoretical analysis of lattice problems. The migration must therefore address both the replacement of classical mechanisms vulnerable to Shor and the continuing evaluation of post-quantum algorithms themselves.</p>
+
+ <h2 id="en-ai">4. Classical AI versus quantum computing</h2>
+ <div class="tablewrap"><table><thead><tr><th>Dimension</th><th>Classical AI</th><th>Quantum computing</th></tr></thead><tbody>
+ <tr><td>Platform</td><td>Models running on conventional hardware.</td><td>Quantum processors using quantum states and operations.</td></tr>
+ <tr><td>Contribution or risk</td><td>Accelerates research, finds patterns, and proposes proofs or new algorithms.</td><td>Runs algorithms such as Shor or Grover and changes the complexity of certain problems.</td></tr>
+ <tr><td>Connection to this case</td><td>AI reportedly helped discover a mathematical strategy.</td><td>The described strategy is quantum and would require quantum resources to execute.</td></tr>
+ <tr><td>Demonstrated impact</td><td>No effective classical attack on RSA/ECC or full AES is described.</td><td>No present-day quantum computer is identified as capable of running the relevant attacks at cryptographic scale.</td></tr>
+ </tbody></table></div>
+ <p>Shor's algorithm threatens the mathematical foundations of RSA and ECC in principle, once a sufficiently large fault-tolerant quantum computer exists. Grover's algorithm offers a quadratic speed-up for unstructured search and affects symmetric security differently. Neither concept should be confused with the result concerning Module-LWE and Module-SIS.</p>
+ <p>AI can shorten the time needed to explore cryptanalytic ideas, but it does not automatically turn a mathematical proposal into an executable attack. The reported case illustrates precisely that distinction.</p>
+
+ <h2 id="en-statements">5. U.S. government and industry statements</h2>
+ <h3>U.S. government</h3>
+ <p>According to the source material, on 2 December 2026 the NSA issued a notice stating that frontier AI companies had responsibly disclosed recent discoveries to the U.S. government that affect the security of some cryptographic systems. The NSA reportedly emphasized the long-term risk and the possibility that adversaries may store encrypted data today in the hope of decrypting it later.</p>
+ <p>In parallel, the NSA, CISA and the Office of the National Cyber Director (ONCD) reportedly said that recent advances do not present an immediate and widespread threat, while urging government and industry to accelerate modernization of digital infrastructure. The distinction matters: preparation is urgent, but that is not the same as a widespread decryption emergency.</p>
+ <h3>Technology companies</h3>
+ <p>The supplied text attributes a joint statement dated 2 December to Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. The companies reportedly supported the government's guidance and adoption of NIST PQC standards. The source also records public comments by Cloudflare emphasizing the urgency of migration and the theoretical nature of the finding.</p>
+ <h3>United Kingdom position</h3>
+ <p>The source material attributes to the UK's NCSC a 1 December 2026 assessment: the work is theoretically significant but does not pose a practical threat to deployed ML-KEM and ML-DSA; the required resources would be enormous. Its recommendation to continue preparing for PQC reportedly remained unchanged.</p>
+ <div class="callout caution"><strong>Quotation caution:</strong> Statements in quotation marks in the source text should be checked against and linked to the original notice or publication before being used as verbatim quotations. This page preserves their general meaning but does not turn unlinked excerpts into verified documentary quotations.</div>
+
+ <h2 id="en-timeline">6. PQC standards and migration deadlines</h2>
+ <h3>NIST and the United States</h3>
+ <p>NIST published its first final post-quantum cryptography standards in August 2024, including ML-KEM, ML-DSA and SLH-DSA. The supplied material also mentions NISTIR 8547, dated 27 October 2026, and an Executive Order 14412 from June 2026 that reportedly accelerated certain federal milestones: migration of key-establishment mechanisms by 2030 and signatures by 2031. These dates and the order's legal scope should be linked to official documents before being used for compliance purposes.</p>
+ <h3>UK NCSC</h3>
+ <p>The source text places an NCSC migration guide in March 2025, with inventory and planning milestones by 2028, migration of critical services by 2031 and broader completion by 2035. This schedule should be read as a preparation roadmap, not as a universal deadline automatically applying to every organization.</p>
+ <h3>Practical measures</h3>
+ <ul><li>Build an inventory of algorithms, certificates, keys, libraries, protocols, HSMs, TPMs, firmware and third-party dependencies.</li><li>Classify information according to sensitivity and how long it must remain confidential.</li><li>Prioritize long-lived assets, exposed systems and equipment that is difficult to update.</li><li>Test PQC and hybrid implementations for interoperability, performance, key and signature sizes.</li><li>Build crypto-agility: the ability to change algorithms and parameters without rebuilding the entire platform.</li><li>Require PQC support and an upgrade roadmap in new hardware and service procurement.</li></ul>
+ <p><em>Harvest now, decrypt later</em> describes collecting encrypted traffic today in the hope of decrypting it in the future. It is especially relevant to secrets with a long useful life: personal data, intellectual property, diplomatic information, financial records and trade secrets.</p>
+
+ <h2 id="en-risks">7. Real risks, uncertainties and plausible scenarios</h2>
+ <h3>What can be said cautiously</h3>
+ <ul><li>The supplied material does not demonstrate that RSA, ECC, AES, ML-KEM or ML-DSA have been broken in real-world implementations.</li><li>The described finding concerns a theoretical improvement for structured-lattice problems and requires quantum computing.</li><li>PQC migration was already justified by future quantum risk and the need to protect long-lived data.</li><li>Near-term security risks still include implementation flaws, credential theft, software vulnerabilities, poor key management and conventional espionage.</li></ul>
+ <h3>Scenarios</h3>
+ <p><strong>Optimistic:</strong> Current PQC standards retain sufficient security margins; migration proceeds steadily and research diversifies algorithm families to avoid excessive dependence on a single approach.</p>
+ <p><strong>Intermediate:</strong> New theoretical results reduce security margins or require parameter adjustments. Industry operates for years with a mix of classical, hybrid and post-quantum systems, while managing compatibility and equipment-replacement costs.</p>
+ <p><strong>High impact:</strong> A future algorithmic improvement and/or a fault-tolerant quantum computer reaches practical capability before migration is complete. Previously collected encrypted data could become exposed. The source material provides no evidence that this scenario is imminent.</p>
+ <h3>Open uncertainties</h3>
+ <p>The supplied material does not provide all technical parameters of the algorithm, estimated physical cost, exact scope of affected systems or the complete contents of the four papers attributed to Anthropic. Nor does it provide verifiable figures for the global cost of migration. Economic estimates and date predictions should therefore be treated as hypotheses, not confirmed facts.</p>
+
+ <h2 id="en-chronology">8. Timeline of relevant events</h2>
+ <div class="timeline">
+  <div class="event"><div class="date">August 2024</div><div>NIST publishes its first final PQC standards, including ML-KEM and ML-DSA.</div></div>
+  <div class="event"><div class="date">March 2025</div><div>The UK's NCSC publishes a PQC readiness and migration roadmap, according to the source material.</div></div>
+  <div class="event"><div class="date">June 2025</div><div>The source places the U.S. NSM-10 and its federal migration target in this period.</div></div>
+  <div class="event"><div class="date">27 October 2026</div><div>Date attributed to NISTIR 8547 and additional transition guidance.</div></div>
+  <div class="event"><div class="date">16 November 2026</div><div>Anthropic shares mathematical results on structured lattices with cryptographers, according to the source.</div></div>
+  <div class="event"><div class="date">30 November 2026</div><div>Reuters and The Guardian report on the advance and its potential theoretical implications.</div></div>
+  <div class="event"><div class="date">1 December 2026</div><div>Cloudflare and the NCSC publish assessments emphasizing the theoretical nature of the finding and the absence of immediate practical impact.</div></div>
+  <div class="event"><div class="date">2 December 2026</div><div>NSA, CISA and ONCD issue guidance; eight technology companies support accelerated migration.</div></div>
+  <div class="event"><div class="date">3 December 2026</div><div>Public discussion expands around AI, quantum computing and Internet security.</div></div>
+ </div>
+
+ <h2 id="en-actors">9. Actors and risk-flow diagram</h2>
+ <p>The diagram summarizes the relationships described in this report. The arrow between AI and cryptography represents assistance with mathematical research, not a demonstrated ability to decrypt data directly.</p>
+ <div class="diagram"><pre>
+AI LABORATORIES
+(Anthropic and others)
+       │ AI-assisted mathematical findings
+       ▼
+PUBLIC AGENCIES ─────────────────► TECHNOLOGY INDUSTRY
+(NSA · CISA · ONCD)                  (providers, networks, platforms)
+       │                                  │
+       ▼                                  │ adoption and deployment
+STANDARDS AND REVIEW ◄────────────────────┘
+(NIST · NCSC · cryptography review)
+       │
+       ▼
+MIGRATION AND CRYPTO-AGILITY
+(ML-KEM · ML-DSA · SLH-DSA · hybrid designs)
+
+RISK SOURCES
+• Classical AI: accelerates research and the search for new algorithms.
+• Future quantum computing: may run Shor/Grover at relevant scale.
+• Adversaries: collect encrypted data now to try to decrypt it later.
+       │
+       ▼
+ASSETS TO PROTECT: TLS · SSH · VPN/IPsec · PKI · firmware · HSMs · stored data
+ </pre></div>
+
+ <h2 id="en-sources">10. Comparative source table</h2>
+ <div class="tablewrap"><table><thead><tr><th>Source</th><th>Date stated</th><th>Type / weight</th><th>Summary of contribution</th></tr></thead><tbody>
+ <tr><td>NSA</td><td>2 Dec 2026</td><td>Official agency</td><td>Responsible disclosure of discoveries affecting the security of some cryptographic systems; emphasis on accelerating migration.</td></tr>
+ <tr><td>NSA / CISA / ONCD</td><td>2 Dec 2026</td><td>Joint official statement</td><td>Recent advances reportedly do not pose an immediate and widespread threat, but justify infrastructure modernization.</td></tr>
+ <tr><td>NIST / NISTIR 8547</td><td>27 Oct 2026</td><td>Standards body</td><td>Guidance and planning for the transition to post-quantum cryptography, according to the supplied material.</td></tr>
+ <tr><td>UK NCSC</td><td>1 Dec 2026</td><td>Official agency</td><td>Characterizes the result as theoretical and maintains the recommendation to prepare for PQC.</td></tr>
+ <tr><td>Anthropic</td><td>Nov 2026</td><td>AI lab / technical papers</td><td>Claude-assisted mathematical work on structured-lattice problems.</td></tr>
+ <tr><td>Cloudflare</td><td>1 Dec 2026</td><td>Company / technical analysis</td><td>States that the described research does not compromise deployed systems and supports migration.</td></tr>
+ <tr><td>OpenAI and seven other technology companies</td><td>2 Dec 2026</td><td>Joint industry statement</td><td>Support for government guidance and adoption of NIST PQC standards.</td></tr>
+ <tr><td>CIRG</td><td>30 Nov 2026</td><td>Independent technical review</td><td>Critical assessment of complexity and the gap between the theoretical algorithm and a practical attack.</td></tr>
+ <tr><td>Reuters / The Guardian</td><td>30 Nov 2026</td><td>Press</td><td>Public context on the finding and its long-term implications.</td></tr>
+ <tr><td>The Hacker News</td><td>3 Dec 2026</td><td>Technology media</td><td>Aggregates statements and reactions from agencies and companies.</td></tr>
+ </tbody></table></div>
+ <p class="small">This table reflects the attributions and descriptions in the source material. For final publication, add direct links to each notice, report, research paper and independent analysis. Institutional authority does not replace checking the exact quotation and its context.</p>
+
+ <h2 id="en-conclusion">11. Conclusion</h2>
+ <p>Taken together, the reported developments support a balanced conclusion: AI-assisted advances can accelerate cryptographic research and reveal theoretical limits that had not previously been identified, but that does not mean an AI model has broken Internet encryption. The algorithm attributed to Anthropic is quantum-based and, according to the assessments summarized here, remains far from becoming a practical attack against deployed systems.</p>
+ <p>The sensible response is to maintain and accelerate the post-quantum transition: inventory assets, protect long-lived sensitive data first, test NIST standards, build crypto-agility and replace equipment that cannot be updated. The urgency is strategic and operational, not a reason to panic.</p>
+ <div class="callout"><strong>Key takeaway:</strong> AI can accelerate the discovery of new mathematics; quantum computing is the technology that could make certain attacks executable. Future security depends on a well-planned, verifiable and continuous migration.</div>
+ <p class="small">End of report · OWIAT · <a href="https://owiat.github.io/">Back to index</a></p>
+</section>
+</article>
+</main>
+<footer>
+ <div>OWIAT · Informe analítico bilingüe · <a href="https://owiat.github.io/">https://owiat.github.io/</a></div>
+ <div>La página funciona como HTML estático. El selector de idioma cambia entre las versiones española e inglesa; el enlace superior e inferior vuelve al índice principal.</div>
+</footer>
+</body>
+</html>
