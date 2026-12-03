@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OWIAT — Observatorio Mundial de Inteligencia Artificial y Transparencia. La tecnología al servicio de la humanidad.">
+<meta name="theme-color" content="#142b45">
+<title>OWIAT — Observatorio Mundial de Inteligencia Artificial y Transparencia</title>
+<style>
+:root{--navy:#142b45;--navy2:#1d3b59;--teal:#168c88;--gold:#d5ad62;--ink:#182b3b;--muted:#617181;--paper:#f4f6f7;--white:#fff;--line:#dfe6ea;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.mark{width:42px;height:42px;border:2px solid var(--teal);border-radius:50%;display:grid;place-items:center;color:var(--teal);font-weight:800;position:relative}.mark:before,.mark:after{content:"";position:absolute;border:1px solid var(--gold);border-radius:50%;inset:6px -3px}.mark:after{inset:-3px 6px}.brand strong{font-size:1.15rem;letter-spacing:.12em;color:var(--navy)}.brand small{display:block;font-size:.64rem;line-height:1.15;color:var(--muted);letter-spacing:.02em;max-width:220px}
+nav{display:flex;align-items:center;gap:22px;font-size:.88rem;color:#35495a}nav a:hover{color:var(--teal)}.nav-actions{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);background:white;border-radius:30px;padding:8px 12px;font-weight:700;color:var(--navy);cursor:pointer}.menu{display:none;border:0;background:none;font-size:1.5rem;color:var(--navy)}
+.hero{background:radial-gradient(circle at 80% 30%,rgba(22,140,136,.28),transparent 28%),linear-gradient(120deg,#10253b,#1d3b59 65%,#174d5a);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:540px;height:540px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-130px;top:-140px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}.hero-inner{position:relative;z-index:1;padding:105px 0 112px;max-width:790px}.eyebrow{color:#9dd9d2;text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-size:.76rem}.hero h1{font-size:clamp(2.55rem,6vw,5.2rem);line-height:1.04;letter-spacing:-.045em;margin:20px 0}.hero p{font-size:clamp(1.05rem,2vw,1.25rem);color:#d9e4ec;max-width:690px}.tagline{margin-top:28px;color:#f0d69f;font-size:1.05rem;font-style:italic}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:5px;font-weight:750;font-size:.92rem;border:1px solid transparent;transition:.2s}.btn-primary{background:var(--teal);color:white}.btn-primary:hover{background:#117570;transform:translateY(-1px)}.btn-outline{border-color:rgba(255,255,255,.55);color:white}.btn-outline:hover{background:rgba(255,255,255,.1)}
+section{padding:82px 0}.section-head{max-width:720px;margin-bottom:38px}.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);font-weight:850}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;letter-spacing:-.035em;color:var(--navy);margin:12px 0}.section-head p{color:var(--muted);font-size:1.08rem}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.statement{background:white;padding:34px;border-left:4px solid var(--gold);box-shadow:0 14px 40px rgba(20,43,69,.06);font-size:1.28rem;color:var(--navy);font-weight:600}.statement small{display:block;font-size:.84rem;color:var(--muted);font-weight:500;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;padding:27px;border:1px solid var(--line);border-radius:8px;min-height:220px}.card .num{font-size:.75rem;color:var(--teal);font-weight:850;letter-spacing:.12em}.card h3{color:var(--navy);font-size:1.2rem;margin:13px 0 8px}.card p{color:var(--muted);margin:0;font-size:.96rem}
+.dark{background:var(--navy);color:white}.dark .section-head h2{color:white}.dark .section-head p{color:#c5d2dc}.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0 42px}.principle{padding:22px 0;border-top:1px solid rgba(255,255,255,.17);display:flex;gap:16px}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}.principle h3{font-size:1.05rem;margin:0 0 5px}.principle p{margin:0;color:#c5d2dc;font-size:.93rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pillar{padding:28px;background:#eaf0f1;border-radius:8px}.pillar span{font-size:1.6rem;color:var(--teal)}.pillar h3{color:var(--navy);margin:10px 0 7px}.pillar p{margin:0;color:var(--muted);font-size:.95rem}
+.cta{background:linear-gradient(110deg,#e8f1f0,#f5f6f5);border:1px solid #d8e6e3;border-radius:10px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{color:var(--navy);font-size:2rem;line-height:1.15;margin:0 0 10px}.cta p{color:var(--muted);margin:0;max-width:650px}
+footer{background:#0d1e30;color:#d3dde5;padding:54px 0 25px}.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}.footbrand{font-size:1.4rem;letter-spacing:.14em;color:white;font-weight:850}.footgrid p,.footgrid a{font-size:.9rem;color:#b9c7d1}.footgrid h4{color:white;margin:0 0 13px}.footlinks{display:grid;gap:8px}.legal{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:18px;font-size:.78rem;color:#91a2b0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{font-size:.8rem;color:#71808d;margin-top:14px}
+@media(max-width:900px){nav{display:none;position:absolute;left:0;right:0;top:78px;background:white;padding:20px;width:100%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}.intro-grid{grid-template-columns:1fr}.cards,.pillars{grid-template-columns:1fr 1fr}.hero-inner{padding:82px 0 90px}}
+@media(max-width:620px){.wrap{width:min(100% - 30px,var(--max))}.brand small{max-width:175px}.hero-inner{padding:68px 0 76px}.cards,.pillars,.principles,.footgrid{grid-template-columns:1fr}.cta{padding:28px;align-items:flex-start;flex-direction:column}section{padding:62px 0}.statement{padding:25px}.nav-actions{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="OWIAT, inicio"><span class="mark">O</span><span><strong>OWIAT</strong><small data-es="Observatorio Mundial de Inteligencia Artificial y Transparencia" data-en="World Observatory for Artificial Intelligence and Transparency">Observatorio Mundial de Inteligencia Artificial y Transparencia</small></span></a>
+  <nav>
+   <a href="#nosotros" data-es="El Observatorio" data-en="About">El Observatorio</a>
+   <a href="#principios" data-es="Principios" data-en="Principles">Principios</a>
+   <a href="#trabajo" data-es="Qué hacemos" data-en="Our work">Qué hacemos</a>
+   <a href="/articulos" data-es="Articulos" data-en="Articles">Articulos</a>
+   <a href="#participa" data-es="Participa" data-en="Get involved">Participa</a>
+   
+  </nav>
+  <div class="nav-actions"><button class="lang" id="language" aria-label="Change language">EN</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap hero-inner">
+  <div class="eyebrow" data-es="Una iniciativa ciudadana con vocación mundial" data-en="A citizen-led initiative with a global outlook">Una iniciativa ciudadana con vocación mundial</div>
+  <h1 data-es="La inteligencia artificial debe servir a la humanidad." data-en="Artificial intelligence should serve humanity.">La inteligencia artificial debe servir a la humanidad.</h1>
+  <p data-es="OWIAT nace con una convicción: la tecnología puede ayudar a construir sociedades más transparentes, responsables y justas, siempre bajo supervisión humana y al servicio del interés público." data-en="OWIAT is founded on a conviction: technology can help build more transparent, accountable and fair societies, always under human oversight and in the public interest.">OWIAT nace con una convicción: la tecnología puede ayudar a construir sociedades más transparentes, responsables y justas, siempre bajo supervisión humana y al servicio del interés público.</p>
+  <div class="tagline" data-es="La tecnología al servicio de la humanidad." data-en="Technology in the service of humanity.">La tecnología al servicio de la humanidad.</div>
+  <div class="actions"><a class="btn btn-primary" href="#nosotros" data-es="Conoce OWIAT" data-en="Discover OWIAT">Conoce OWIAT</a><a class="btn btn-outline" href="#participa" data-es="Súmate a la iniciativa" data-en="Get involved">Súmate a la iniciativa</a></div>
+ </div>
+</section>
+<section id="nosotros">
+ <div class="wrap intro-grid">
+  <div><div class="section-head"><div class="kicker" data-es="Quiénes somos" data-en="Who we are">Quiénes somos</div><h2 data-es="Tecnología, transparencia y ciudadanía." data-en="Technology, transparency and citizenship.">Tecnología, transparencia y ciudadanía.</h2><p data-es="El Observatorio Mundial de Inteligencia Artificial y Transparencia es una iniciativa independiente en desarrollo, abierta a la participación ciudadana y con vocación internacional. Aspiramos a promover el uso responsable de la inteligencia artificial para analizar información de interés público, fortalecer la rendición de cuentas y facilitar el acceso al conocimiento." data-en="The World Observatory for Artificial Intelligence and Transparency is an independent initiative in development, open to citizen participation and with an international outlook. We aim to promote the responsible use of artificial intelligence to analyse information in the public interest, strengthen accountability and make knowledge more accessible.">El Observatorio Mundial de Inteligencia Artificial y Transparencia es una iniciativa independiente en desarrollo, abierta a la participación ciudadana y con vocación internacional. Aspiramos a promover el uso responsable de la inteligencia artificial para analizar información de interés público, fortalecer la rendición de cuentas y facilitar el acceso al conocimiento.</p></div></div>
+  <div class="statement" data-es="La tecnología debe ampliar la capacidad de la sociedad para comprender, preguntar y exigir responsabilidades; nunca sustituir los derechos, el criterio ni la dignidad de las personas." data-en="Technology should expand society’s ability to understand, question and demand accountability — never replace people’s rights, judgement or dignity.">La tecnología debe ampliar la capacidad de la sociedad para comprender, preguntar y exigir responsabilidades; nunca sustituir los derechos, el criterio ni la dignidad de las personas.<small>OWIAT · Principio fundacional</small></div>
+ </div>
+</section>
+<section class="dark" id="principios">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker" data-es="Nuestra base" data-en="Our foundation">Nuestra base</div><h2 data-es="Independencia con responsabilidad." data-en="Independence with responsibility.">Independencia con responsabilidad.</h2><p data-es="La credibilidad se construye con reglas claras, pruebas verificables y límites al poder. Estos principios orientarán el trabajo del Observatorio." data-en="Credibility is built on clear rules, verifiable evidence and limits on power. These principles will guide the Observatory’s work.">La credibilidad se construye con reglas claras, pruebas verificables y límites al poder. Estos principios orientarán el trabajo del Observatorio.</p></div>
+  <div class="principles">
+   <div class="principle"><i class="dot"></i><div><h3 data-es="Independencia" data-en="Independence">Independencia</h3><p data-es="Sin subordinación a gobiernos, partidos ni intereses empresariales." data-en="No subordination to governments, political parties or corporate interests.">Sin subordinación a gobiernos, partidos ni intereses empresariales.</p></div></div>
+   <div class="principle"><i class="dot"></i><div><h3 data-es="Transparencia financiera" data-en="Financial transparency">Transparencia financiera</h3><p data-es="Financiación, gastos y conflictos de interés sujetos a publicación y auditoría." data-en="Funding, expenditure and conflicts of interest subject to disclosure and audit.">Financiación, gastos y conflictos de interés sujetos a publicación y auditoría.</p></div></div>
+   <div class="principle"><i class="dot"></i><div><h3 data-es="Evidencia verificable" data-en="Verifiable evidence">Evidencia verificable</h3><p data-es="Análisis documentados, fuentes identificables y derecho de rectificación." data-en="Documented analysis, identifiable sources and a right to correction.">Análisis documentados, fuentes identificables y derecho de rectificación.</p></div></div>
+   <div class="principle"><i class="dot"></i><div><h3 data-es="Privacidad y derechos" data-en="Privacy and rights">Privacidad y derechos</h3><p data-es="Respeto a la presunción de inocencia, la privacidad y la libertad de expresión." data-en="Respect for the presumption of innocence, privacy and freedom of expression.">Respeto a la presunción de inocencia, la privacidad y la libertad de expresión.</p></div></div>
+   <div class="principle"><i class="dot"></i><div><h3 data-es="IA bajo supervisión humana" data-en="AI under human oversight">IA bajo supervisión humana</h3><p data-es="La IA será una herramienta de apoyo, nunca una autoridad que decida por las personas." data-en="AI will be a supporting tool, never an authority making decisions for people.">La IA será una herramienta de apoyo, nunca una autoridad que decida por las personas.</p></div></div>
+   <div class="principle"><i class="dot"></i><div><h3 data-es="Rendición de cuentas" data-en="Accountability">Rendición de cuentas</h3><p data-es="El propio Observatorio y sus herramientas deberán poder ser examinados." data-en="The Observatory itself and its tools must be open to scrutiny.">El propio Observatorio y sus herramientas deberán poder ser examinados.</p></div></div>
+  </div>
+ </div>
+</section>
+<section id="trabajo">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker" data-es="Qué hacemos" data-en="What we do">Qué hacemos</div><h2 data-es="Convertir información en conocimiento público." data-en="Turning information into public knowledge.">Convertir información en conocimiento público.</h2><p data-es="Una agenda de trabajo que combina investigación, tecnología responsable y participación abierta." data-en="A programme of work combining research, responsible technology and open participation.">Una agenda de trabajo que combina investigación, tecnología responsable y participación abierta.</p></div>
+  <div class="cards">
+   <article class="card"><div class="num">01 / <span data-es="INVESTIGACIÓN" data-en="RESEARCH">INVESTIGACIÓN</span></div><h3 data-es="Análisis de interés público" data-en="Public-interest analysis">Análisis de interés público</h3><p data-es="Estudiar datos y documentos públicos, explicar hallazgos y publicar metodologías y fuentes para que puedan comprobarse." data-en="Study public data and documents, explain findings, and publish methods and sources so they can be checked.">Estudiar datos y documentos públicos, explicar hallazgos y publicar metodologías y fuentes para que puedan comprobarse.</p></article>
+   <article class="card"><div class="num">02 / <span data-es="TECNOLOGÍA" data-en="TECHNOLOGY">TECNOLOGÍA</span></div><h3 data-es="IA responsable y auditable" data-en="Responsible, auditable AI">IA responsable y auditable</h3><p data-es="Explorar herramientas de IA que ayuden a ordenar información, detectar patrones y facilitar el análisis, con controles y revisión humana." data-en="Explore AI tools that help organise information, identify patterns and support analysis, with safeguards and human review.">Explorar herramientas de IA que ayuden a ordenar información, detectar patrones y facilitar el análisis, con controles y revisión humana.</p></article>
+   <article class="card"><div class="num">03 / <span data-es="PARTICIPACIÓN" data-en="PARTICIPATION">PARTICIPACIÓN</span></div><h3 data-es="Ciudadanía informada" data-en="Informed citizens">Ciudadanía informada</h3><p data-es="Crear espacios de colaboración, alfabetización digital y diálogo plural sobre el impacto de la inteligencia artificial." data-en="Create spaces for collaboration, digital literacy and plural dialogue about the impact of artificial intelligence.">Crear espacios de colaboración, alfabetización digital y diálogo plural sobre el impacto de la inteligencia artificial.</p></article>
+  </div>
+ </div>
+</section>
+<section id="participa">
+ <div class="wrap">
+  <div class="cta"><div><div class="kicker" data-es="Participación abierta" data-en="Open participation">Participación abierta</div><h2 data-es="Una sociedad más transparente se construye entre todos." data-en="A more transparent society is built together.">Una sociedad más transparente se construye entre todos.</h2><p data-es="Si compartes esta visión, puedes expresar tu interés en colaborar, aportar ideas o participar en la construcción de la iniciativa." data-en=" If you share this vision, you can express your interest in contributing, sharing ideas or helping build the initiative.">OWIAT está en fase de desarrollo. Si compartes esta visión, puedes expresar tu interés en colaborar, aportar ideas o participar en la construcción de la iniciativa.</p></div><a class="btn btn-primary" href="mailto:owiat@outlook.es?subject=Inter%C3%A9s%20en%20colaborar%20con%20OWIAT" data-es="Contactar con OWIAT" data-en="Contact OWIAT">Contactar con OWIAT</a></div>
+
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="footgrid">
+   <div><div class="footbrand">OWIAT</div><p data-es="Observatorio Mundial de Inteligencia Artificial y Transparencia" data-en="World Observatory for Artificial Intelligence and Transparency">Observatorio Mundial de Inteligencia Artificial y Transparencia</p><p><em data-es="La tecnología al servicio de la humanidad." data-en="Technology in the service of humanity.">La tecnología al servicio de la humanidad.</em></p></div>
+   <div><h4 data-es="Explora" data-en="Explore">Explora</h4><div class="footlinks"><a href="#nosotros" data-es="El Observatorio" data-en="About">El Observatorio</a><a href="#principios" data-es="Principios" data-en="Principles">Principios</a><a href="#trabajo" data-es="Qué hacemos" data-en="Our work">Qué hacemos</a></div></div>
+   <div><h4 data-es="Contacto" data-en="Contact">Contacto</h4><div class="footlinks"><a href="mailto:owiat@outlook.es">owiat@outlook.es</a><a href="#participa" data-es="Participación" data-en="Get involved">Participación</a></div></div>
+  </div>
+  <div class="legal"><span>© <span id="year"></span> OWIAT</span><span data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</span></div>
+ </div>
+</footer>
+<script>
+let current='es';
+const langButton=document.getElementById('language');
+function setLanguage(lang){
+ current=lang;document.documentElement.lang=lang;
+ document.querySelectorAll('[data-es]').forEach(el=>{const value=el.getAttribute('data-'+lang);if(value!==null)el.textContent=value});
+ langButton.textContent=lang==='es'?'EN':'ES';
+}
+langButton.addEventListener('click',()=>setLanguage(current==='es'?'en':'es'));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
