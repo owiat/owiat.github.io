@@ -1,2 +1,3 @@
-El Observatorio Mundial de Inteligencia Artificial y Transparencia es una iniciativa independiente en desarrollo, abierta a la participación ciudadana y con vocación internacional.
-The World Observatory for Artificial Intelligence and Transparency is an independent initiative in development, open to citizen participation and with an international outlook.
+El Observatorio Mundial de Inteligencia Artificial y Transparencia es una iniciativa independiente en desarrollo, abierta a la participación ciudadana y con vocación internacional. La tecnología debe ampliar la capacidad de la sociedad para comprender, preguntar y exigir responsabilidades; nunca sustituir los derechos, el criterio ni la dignidad de las personas.
+
+The World Observatory for Artificial Intelligence and Transparency is an independent initiative in development, open to citizen participation and with an international outlook. Technology should expand society’s ability to understand, question and demand accountability — never replace people’s rights, judgement or dignity.
