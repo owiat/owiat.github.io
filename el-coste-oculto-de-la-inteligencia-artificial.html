@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OWIAT Investigación Mundial 004: el coste humano, ambiental y social de la inteligencia artificial y quién soporta sus impactos.">
+<title>OWIAT · Investigación Mundial 004 — El coste oculto de la IA</title>
+<style>
+:root{--ink:#182431;--navy:#102f45;--blue:#15577a;--muted:#607080;--paper:#fff;--bg:#edf1f4;--line:#dbe2e8;--gold:#b58a43}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(135deg,#102f45,#174f66 65%,#253b4c);color:white;padding:3.2rem max(1.2rem,calc((100% - 980px)/2)) 3rem}
+.kicker{letter-spacing:.08em;font-size:.82rem;font-weight:700;color:#d4e4eb}
+header h1{font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1.04;max-width:950px;margin:.7rem 0 1rem}
+header .subtitle{font-size:clamp(1.05rem,2vw,1.3rem);max-width:850px;color:#e1edf2}
+.meta{color:#c3d6df;font-size:.9rem;margin-top:1.5rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:.75rem max(1rem,calc((100% - 980px)/2));display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+nav button{border:0;border-radius:4px;padding:.55rem .85rem;background:#e8eef2;color:var(--navy);font-weight:750;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--navy);color:white}
+nav a{margin-left:auto;color:var(--blue);font-weight:700;text-decoration:none}
+main{max-width:980px;margin:2rem auto;background:var(--paper);padding:clamp(1.2rem,4vw,3.2rem);box-shadow:0 8px 30px #17212b0c}
+.lang{display:none}.lang.active{display:block}
+.lead{font-size:1.12rem;border-left:4px solid var(--gold);padding:1rem 1.2rem;background:#f5f7f8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.8rem;margin:1.5rem 0}
+.stat{background:#f1f5f7;border:1px solid var(--line);padding:1rem;border-radius:5px}
+.stat strong{display:block;font-size:1.55rem;color:var(--navy);line-height:1.2;margin-bottom:.3rem}
+h2{font-size:1.5rem;line-height:1.25;color:var(--navy);margin:2.4rem 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+p,li{max-width:86ch}li{margin:.4rem 0}a{color:#145c8a;overflow-wrap:anywhere}
+.chapter{scroll-margin-top:5rem}.return{margin:0 0 1rem;font-weight:700}.return a{text-decoration:none}
+.callout{background:#f5f7f8;border-left:4px solid var(--gold);padding:1rem 1.2rem;margin:1.3rem 0}
+footer{max-width:980px;margin:0 auto 2rem;padding:1rem 1.2rem;color:var(--muted);font-size:.92rem}
+footer a{color:var(--blue)}.sources{border-top:2px solid var(--line);margin-top:2.5rem;padding-top:1rem}
+@media(max-width:600px){nav a{margin-left:0;width:100%}}
+@media print{body{background:white}nav{position:static}.lang{display:block!important}main{box-shadow:none}}
+</style>
+<script>
+function setReportLanguage(language){
+ document.querySelectorAll('.lang').forEach(function(section){
+  section.classList.toggle('active',section.dataset.lang===language);
+  section.setAttribute('aria-hidden',section.dataset.lang!==language?'true':'false');
+ });
+ document.documentElement.lang=language;
+ document.querySelectorAll('.language-choice').forEach(function(button){
+  button.setAttribute('aria-pressed',button.dataset.language===language?'true':'false');
+ });
+ document.querySelectorAll('[data-return]').forEach(function(link){
+  link.textContent=language==='en'?'← Back to the OWIAT Observatory':'← Volver al Observatorio OWIAT';
+ });
+ try{history.replaceState(null,'',language==='en'?'#english':'#espanol')}catch(e){}
+ window.scrollTo(0,0);
+}
+document.addEventListener('DOMContentLoaded',function(){
+ setReportLanguage(location.hash==='#english'?'en':'es');
+});
+</script>
+</head>
+<body>
+<header>
+<div class="kicker">OBSERVATORIO MUNDIAL DE INTELIGENCIA ARTIFICIAL Y TRANSPARENCIA · OWIAT</div>
+<h1>EL COSTE OCULTO DE LA INTELIGENCIA ARTIFICIAL</h1>
+<p class="subtitle">Quién paga el precio de nuestro futuro digital: agua, energía, minerales, trabajo y residuos en la economía mundial de la IA.</p>
+<p class="meta">INVESTIGACIÓN MUNDIAL 004 · VERSIÓN 1.0 · 2 DICIEMBRE 2026 · ESPAÑOL / ENGLISH</p>
+</header>
+<nav aria-label="Navegación del informe">
+<button class="language-choice" type="button" data-language="es" aria-pressed="true" onclick="setReportLanguage('es')">ESPAÑOL</button>
+<button class="language-choice" type="button" data-language="en" aria-pressed="false" onclick="setReportLanguage('en')">ENGLISH</button>
+<a href="./index.html" data-return>← Volver al Observatorio OWIAT</a>
+</nav>
+<main>
+<section class="lang active" data-lang="es" aria-hidden="false">
+<p class="return"><a href="./index.html">← Volver al Observatorio OWIAT</a></p>
+<p class="lead"><strong>La pregunta incómoda:</strong> ¿puede llamarse progreso a una tecnología cuyos costes materiales y humanos permanecen invisibles para quienes la utilizan y para las comunidades que los soportan?</p>
+<div class="stats">
+<div class="stat"><strong>885.000 millones L</strong>Uso de agua asociado a centros de datos en 2025, según la AIE; no es una cifra exclusiva de IA.</div>
+<div class="stat"><strong>30 %</strong>De la capacidad mundial existente y planificada de centros de datos se ubica en zonas de alto estrés hídrico, según la AIE.</div>
+<div class="stat"><strong>135 países</strong>Analizados en el estudio OIT–Banco Mundial sobre exposición laboral a IA generativa.</div>
+<div class="stat"><strong>62 millones t</strong>De residuos electrónicos generados en 2022; solo el 22,3 % documentado como formalmente recogido y reciclado.</div>
+</div>
+<section class="chapter"><h2>Resumen ejecutivo</h2>
+<p>La inteligencia artificial parece vivir en la nube, pero su funcionamiento depende de una infraestructura física: minas, fábricas de semiconductores, redes eléctricas, centros de datos, agua, transporte, mantenimiento y trabajo humano. La experiencia digital puede ser instantánea; sus costes materiales y sociales se distribuyen por territorios y cadenas de suministro que rara vez aparecen en la pantalla.</p>
+<p>Esta investigación plantea una pregunta de justicia global: <strong>¿quién recibe los beneficios de la IA y quién soporta sus costes?</strong> La evidencia disponible muestra presiones crecientes sobre electricidad y agua, cadenas minerales con riesgos sociales y ambientales, residuos electrónicos insuficientemente recogidos y efectos laborales desiguales entre países. No demuestra que toda IA tenga el mismo impacto ni que cada instalación cause necesariamente daño local.</p>
+<p>La Agencia Internacional de la Energía estima que el consumo de agua asociado a centros de datos alcanzó 885.000 millones de litros en 2025, incluyendo generación eléctrica, refrigeración, fabricación de chips y suministro energético. De ese total, 240.000 millones se utilizaron directamente dentro de los centros de datos. La propia AIE advierte que aproximadamente el 30 % de la capacidad mundial existente y planificada se sitúa en zonas de alto estrés hídrico. Son cifras del conjunto de los centros de datos, no exclusivamente de cargas de IA.</p>
+<p>La OIT y el Banco Mundial han analizado la exposición laboral a la IA generativa en 135 países: la brecha digital puede hacer que algunas economías experimenten antes los riesgos de disrupción que los beneficios de productividad. La ONU también documenta que el mundo generó 62 millones de toneladas de residuos electrónicos en 2022 y que solo el 22,3 % fue documentado como formalmente recogido y reciclado de forma ambientalmente adecuada.</p>
+<p><strong>Tesis central:</strong> una IA responsable no puede evaluarse solo por su precisión, velocidad o rentabilidad. También debe rendir cuentas por el agua, la energía, los materiales, las condiciones de trabajo, los residuos y la distribución de beneficios y cargas.</p>
+</section><section class="chapter"><h2>1. La nube tiene territorio: la infraestructura material</h2>
+<p>La expresión «nube» puede ocultar la geografía real de la economía digital. Los modelos dependen de chips, equipos de fabricación, edificios, redes de alta tensión, sistemas de refrigeración, agua, combustibles, minerales, logística y personal técnico. Cada etapa tiene impactos distintos y se localiza en jurisdicciones con leyes, recursos y capacidades de supervisión diferentes.</p>
+<p>La cadena incluye extracción y refinado de minerales; fabricación de semiconductores; construcción y operación de centros de datos; generación y transmisión eléctrica; entrenamiento e inferencia de modelos; dispositivos de acceso; y reparación o tratamiento al final de su vida útil. Una evaluación seria debe seguir el ciclo de vida completo, no limitarse al consumo eléctrico de un servidor.</p>
+<p>La concentración geográfica puede generar oportunidades de inversión y empleo, pero también tensiones por suelo, agua, redes y prioridades de planificación. Los impactos locales dependen de la ubicación, tecnología, escala, matriz energética, diseño y condiciones de cada comunidad.</p>
+</section><section class="chapter"><h2>2. Agua: un coste que no aparece en la pantalla</h2>
+<p>El <a href="https://www.iea.org/files/9bd739f6-e4c8-4d09-902b-4e1eb7eb083f/WorldEnergyOutlook2026.pdf">World Energy Outlook 2026 de la AIE</a> estima que el uso de agua asociado a centros de datos sumó 885.000 millones de litros en 2025. Cerca del 40 % se asocia a la generación eléctrica; aproximadamente una cuarta parte, a la refrigeración directa; y el resto, a fabricación de semiconductores y suministro primario de energía. El consumo directo dentro de centros de datos fue de 240.000 millones de litros.</p>
+<p>La AIE señala que alrededor del 30 % de la capacidad mundial existente y planificada está localizada en zonas con alto estrés hídrico. Esto no significa que todos esos centros consuman agua potable ni que todos compitan necesariamente con hogares y agricultura. Sí significa que la localización, la fuente de agua, la tecnología de refrigeración y la transparencia local son determinantes.</p>
+<p>Existe además una compensación técnica: sistemas de refrigeración que consumen menos agua pueden requerir más electricidad, especialmente en climas cálidos. Por ello, un indicador aislado puede inducir a error. Deben publicarse consumo y extracción de agua, origen, calidad, estacionalidad, retorno, consumo indirecto asociado a electricidad y semiconductores, y efecto sobre cuencas locales.</p>
+</section><section class="chapter"><h2>3. Electricidad, emisiones y quién paga la red</h2>
+<p>La AIE informa de que el consumo eléctrico mundial de los centros de datos aumentó un 17 % en 2025. En su escenario de políticas declaradas, el consumo agregado de centros de datos podría alcanzar 1.000 TWh en 2030, con alrededor de tres cuartas partes del crecimiento impulsadas por capacidad optimizada para IA. Es una proyección condicionada, no un resultado inevitable.</p>
+<p>La infraestructura puede exigir nuevas líneas, subestaciones, transformadores, generación y almacenamiento. Si los costes de conexión y refuerzo de la red se trasladan de forma inadecuada, otros consumidores podrían asumir parte de la factura. La AIE advierte que no existe todavía una relación universal y clara entre expansión de centros de datos y aumento de precios: el resultado depende de la capacidad disponible, el perfil de consumo, la flexibilidad y el reparto de costes.</p>
+<p>La transparencia debe distinguir electricidad contratada de electricidad físicamente consumida, certificados de energía renovable de suministro horario real, emisiones operativas de emisiones de construcción y equipos, y datos de una instalación concreta de promedios nacionales. También debe evitar atribuir a la IA toda la huella de centros de datos que prestan servicios diversos.</p>
+</section><section class="chapter"><h2>4. Minerales, extracción y desigualdad en las cadenas de valor</h2>
+<p>La digitalización necesita materiales y procesos industriales. La UNCTAD advierte que la expansión digital aumenta la demanda de materias primas, fabricación y transporte, mientras que los países que exportan minerales pueden capturar una parte limitada del valor añadido si no desarrollan capacidades de transformación, tecnología, empleo cualificado y regulación ambiental.</p>
+<p>La extracción puede generar ingresos, infraestructuras y oportunidades, pero también riesgos: contaminación, presión sobre agua y suelo, desplazamiento de comunidades, condiciones laborales peligrosas y pérdida de biodiversidad. Estos riesgos no deben atribuirse automáticamente a cada mina o mineral: requieren análisis por proyecto, jurisdicción, operador y cadena de custodia.</p>
+<p>OWIAT propone exigir trazabilidad razonable de minerales y componentes, diligencia debida en derechos humanos y medio ambiente, consulta a comunidades afectadas, mecanismos de reclamación y publicación de beneficios locales. Los países productores deben poder negociar transferencia tecnológica, formación, procesamiento local y fiscalidad justa, sin que la transición digital reproduzca relaciones extractivas.</p>
+</section><section class="chapter"><h2>5. Trabajo invisible: anotación, moderación y empleo</h2>
+<p>Los sistemas de IA no se construyen únicamente con código. Su desarrollo y operación pueden incluir etiquetado de datos, evaluación de respuestas, moderación de contenidos, mantenimiento, limpieza, logística y soporte. Parte de estas tareas se realiza mediante cadenas de contratación y plataformas transnacionales, donde la visibilidad del empleador, la estabilidad, la remuneración y el apoyo psicológico pueden variar mucho.</p>
+<p>La investigación de la OIT sobre el impacto global de la IA generativa, elaborada con el Banco Mundial, cubre 135 países y alrededor de dos tercios del empleo mundial. Identifica una asimetría: en países con menos recursos, trabajadores conectados en tareas expuestas a automatización pueden sentir presiones antes de que quienes podrían beneficiarse de la ampliación de capacidades dispongan de conectividad y formación suficientes. El informe también advierte que las medidas basadas solo en títulos ocupacionales pueden exagerar la exposición si no se consideran las tareas reales.</p>
+<p>La evidencia no permite afirmar que la IA haya eliminado masivamente el empleo en todo el mundo. Sí justifica medir cambios en tareas, salarios, autonomía, intensidad laboral, oportunidades de entrada, subcontratación y salud ocupacional. Las empresas deben identificar cadenas de proveedores, respetar normas laborales y ofrecer canales seguros de denuncia y reparación.</p>
+</section><section class="chapter"><h2>6. Residuos electrónicos: el final de la cadena</h2>
+<p>El <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-e-waste-Monitor-2024.aspx">Global E-waste Monitor 2024</a>, elaborado por UNITAR y la UIT, estima que en 2022 se generaron 62 millones de toneladas de residuos electrónicos en el mundo. Solo el 22,3 % quedó documentado como formalmente recogido y reciclado de forma ambientalmente adecuada. La generación de residuos crece mucho más rápido que la recogida formal.</p>
+<p>Estas cifras abarcan residuos electrónicos en general, no solo equipos de IA. Sin embargo, la expansión de servidores, aceleradores, redes y dispositivos forma parte de una economía digital que debe responder por la durabilidad, reparabilidad, reutilización, recuperación de materiales y gestión segura de residuos.</p>
+<p>El traslado transfronterizo de residuos y la informalidad pueden exponer a trabajadores y comunidades a sustancias peligrosas. OWIAT recomienda responsabilidad ampliada del productor, derecho a reparar, diseño modular, inventarios de equipos retirados, trazabilidad de exportaciones y apoyo a sistemas seguros de reciclaje y reparación.</p>
+</section><section class="chapter"><h2>7. Brecha digital: quién puede beneficiarse</h2>
+<p>La distribución de beneficios no es automática. Para utilizar IA productivamente se necesitan electricidad fiable, conectividad, dispositivos, alfabetización digital, idiomas representados, capacidades institucionales y poder de negociación. La OIT y el Banco Mundial advierten que las diferencias de infraestructura pueden separar a quienes sufren disrupción de quienes pueden aprovechar la ampliación de capacidades.</p>
+<p>La inclusión no consiste solo en ofrecer una aplicación. Exige acceso asequible, servicios públicos robustos, formación en lenguas locales, protección de datos, modelos adecuados al contexto y participación de las comunidades en decisiones que les afectan.</p>
+<p>Los gobiernos deben evitar que la dependencia de plataformas externas debilite capacidades públicas o excluya a pequeñas empresas, universidades y organizaciones sociales. La contratación pública debe evaluar portabilidad, interoperabilidad, costes a largo plazo y alternativas.</p>
+</section><section class="chapter"><h2>8. Justicia ambiental y participación comunitaria</h2>
+<p>Un promedio mundial puede ocultar una carga local intensa. Un centro de datos puede tener un peso reducido en las estadísticas nacionales y, sin embargo, competir por agua, suelo o capacidad eléctrica en una comarca concreta. También puede aportar empleo, inversión, impuestos y mejoras de infraestructura. La cuestión es quién decide, quién recibe los beneficios, quién soporta los riesgos y qué información está disponible antes de autorizar el proyecto.</p>
+<p>OWIAT propone que los proyectos de infraestructura digital de gran escala publiquen evaluaciones ambientales y sociales comprensibles, alternativas de ubicación, consumo previsto y real, planes de emergencia, impactos acumulativos, compromisos de empleo y fiscalidad, y mecanismos de participación y reclamación.</p>
+<p>La consulta no debe reducirse a una presentación informativa cuando las decisiones ya están tomadas. Las comunidades necesitan tiempo, datos independientes, traducción accesible y capacidad de influir en condiciones, mitigaciones o alternativas.</p>
+</section><section class="chapter"><h2>9. Lo que todavía no sabemos</h2>
+<p>Persisten lagunas importantes: muchas empresas no publican datos comparables por instalación; las estimaciones de agua y energía utilizan límites distintos; las huellas de entrenamiento e inferencia se mezclan; los datos de minerales no siempre identifican el destino final; y las condiciones de trabajo en cadenas de subcontratación son difíciles de rastrear.</p>
+<p>La falta de datos no demuestra automáticamente daño ni ausencia de daño. Significa que no es posible verificar afirmaciones contundentes. OWIAT distinguirá entre datos medidos, estimaciones modelizadas, proyecciones, testimonios, denuncias y conclusiones confirmadas. Toda cifra deberá indicar año, unidad, geografía, cobertura y limitaciones.</p>
+</section><section class="chapter"><h2>10. Propuesta OWIAT: un pasaporte público de impacto</h2>
+<p>OWIAT propone un <strong>Pasaporte Público de Impacto para Infraestructura de IA</strong>, aplicable proporcionalmente a centros de datos y cadenas de suministro de gran impacto. Debería contener:</p>
+<ul>
+<li>Identidad del operador, propietarios relevantes, ubicación y finalidad de la instalación.</li>
+<li>Electricidad: consumo anual y horario agregado, fuente, emisiones y costes de conexión y red.</li>
+<li>Agua: extracción y consumo, fuente, cuenca, calidad, retorno, estrés hídrico y uso indirecto.</li>
+<li>Materiales: principales componentes, trazabilidad disponible y diligencia debida de proveedores.</li>
+<li>Trabajo: empleo directo e indirecto, subcontratación, estándares laborales y canales de reclamación.</li>
+<li>Residuos: vida útil, reparación, reutilización, reciclaje y destino de equipos retirados.</li>
+<li>Impacto local: evaluación acumulativa, consulta, compromisos y cumplimiento.</li>
+<li>Verificación: metodología, auditor independiente, fecha de actualización y registro de correcciones.</li>
+</ul>
+<p>La publicación debe proteger datos personales, secretos comerciales legítimos y seguridad física. Las reservas de información deben estar justificadas, ser específicas y revisables. La confidencialidad no puede convertirse en una exención general de rendición de cuentas.</p>
+</section><section class="chapter"><h2>11. Índice OWIAT de Justicia Material y Digital</h2>
+<p>Como propuesta inicial, OWIAT plantea siete dimensiones puntuadas de 0 a 4: 0 sin evidencia; 1 compromiso formal; 2 evidencia parcial; 3 práctica documentada y verificable; 4 verificación independiente y periódica con resultados públicos.</p>
+<ol>
+<li>Transparencia material: energía, agua, emisiones, localización y límites metodológicos.</li>
+<li>Justicia hídrica y energética: estrés local, costes de red y protección de usuarios.</li>
+<li>Cadena de suministro: trazabilidad, diligencia debida y reparación.</li>
+<li>Trabajo digno: contratación, salarios, seguridad, autonomía y reclamaciones.</li>
+<li>Economía circular: durabilidad, reparación, reutilización y residuos.</li>
+<li>Distribución de beneficios: empleo local, formación, fiscalidad y valor añadido.</li>
+<li>Participación y rendición de cuentas: consulta, auditoría, respuesta y correcciones.</li>
+</ol>
+<p>Máximo propuesto: 28 puntos. No se publica una clasificación comparativa hasta realizar pilotos, definir evidencias sectoriales, revisar sesgos y establecer apelación independiente. La puntuación no es una certificación ni sustituye permisos, inspecciones o auditorías técnicas.</p>
+</section><section class="chapter"><h2>12. Hoja de ruta y compromisos</h2>
+<p><strong>Primeros 12 meses:</strong> publicar metodología; abrir consulta internacional; elaborar una muestra piloto de instalaciones con datos públicos; entrevistar a comunidades, trabajadores, sindicatos, investigadores y operadores; y publicar un registro de vacíos de información.</p>
+<p><strong>Entre 12 y 36 meses:</strong> ampliar el estudio por regiones y cadenas de suministro; crear alianzas con universidades y organizaciones ambientales y laborales; desarrollar indicadores comparables; y someter el índice a revisión externa antes de cualquier clasificación.</p>
+<p><strong>Compromisos de independencia:</strong> declarar financiación y conflictos de interés; no vender conclusiones; separar investigación y captación de fondos; ofrecer derecho de respuesta; proteger fuentes y datos personales; documentar correcciones; y no presentar denuncias como hechos probados.</p>
+</section><section class="chapter"><h2>Conclusión: una tecnología no es justa si externaliza sus costes</h2>
+<p>La IA puede ayudar a descubrir medicamentos, mejorar servicios públicos, apoyar la ciencia y reducir tareas peligrosas. Pero su valor no debe medirse únicamente por la capacidad de cómputo o el crecimiento económico. También importa el agua disponible para una comunidad, la electricidad que paga un hogar, la seguridad de quien extrae minerales o etiqueta datos, y el destino de los equipos descartados.</p>
+<p>El progreso tecnológico será más legítimo si quienes soportan sus costes pueden conocerlos, discutirlos y exigir medidas. La innovación no queda debilitada por la transparencia: gana confianza cuando sus impactos se miden y sus beneficios se comparten.</p>
+<p><strong>Declaración OWIAT:</strong> Ninguna inteligencia artificial debe considerarse verdaderamente avanzada si su progreso depende de invisibilizar el coste humano, social o ambiental que otros soportan. La tecnología al servicio de la humanidad exige justicia también fuera de la pantalla.</p>
+</section><section class="chapter"><h2>Preguntas para la ciudadanía</h2>
+<ol>
+<li>¿Cuánta agua y electricidad utiliza la infraestructura digital que presta el servicio?</li>
+<li>¿Quién paga las nuevas conexiones y refuerzos de la red?</li>
+<li>¿Qué comunidades soportan impactos acumulativos y participaron antes de la decisión?</li>
+<li>¿De dónde proceden los minerales y qué diligencia debida se ha aplicado?</li>
+<li>¿Qué trabajadores intervienen en el desarrollo, moderación y mantenimiento, y bajo qué condiciones?</li>
+<li>¿Qué ocurre con los servidores y dispositivos cuando se sustituyen?</li>
+<li>¿Qué beneficios económicos, fiscales y laborales quedan en el territorio?</li>
+<li>¿Qué datos son medidos, cuáles estimados y quién los verifica?</li>
+</ol>
+</section><section class="chapter"><h2>Metodología, alcance y limitaciones</h2>
+<p>Investigación documental internacional elaborada con fuentes institucionales disponibles hasta el 2 de diciembre de 2026. Se utilizan principalmente la Agencia Internacional de la Energía, la Organización Internacional del Trabajo, el Banco Mundial, la UNCTAD, la Unión Internacional de Telecomunicaciones y UNITAR. Las cifras de centros de datos cubren infraestructura digital en conjunto salvo indicación expresa; no deben interpretarse como huella exclusiva de IA. Las cifras de residuos electrónicos corresponden al conjunto de aparatos eléctricos y electrónicos. Los estudios laborales estiman exposición y posibles efectos; no equivalen a recuentos de despidos atribuibles a IA.</p>
+<p>Las proyecciones dependen de escenarios y supuestos. Los promedios globales no describen automáticamente el impacto de una instalación concreta. Este documento no es auditoría de empresas, evaluación de impacto de un proyecto ni asesoramiento jurídico. Los casos concretos requieren datos locales, inspección y revisión independiente. Las propuestas OWIAT son recomendaciones, no obligaciones legales generales.</p>
+<p><strong>Fecha de corte:</strong> 2 de diciembre de 2026. <strong>Revisión recomendada:</strong> dentro de seis meses o antes si aparecen datos relevantes.</p>
+</section>
+<div class="sources">
+<h2>Fuentes principales / Principal sources</h2>
+<ol>
+<li><a href="https://www.iea.org/files/9bd739f6-e4c8-4d09-902b-4e1eb7eb083f/WorldEnergyOutlook2026.pdf">AIE — World Energy Outlook 2026</a>. Consumo de agua de centros de datos, estrés hídrico, electricidad y expansión de infraestructura.</li>
+<li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">AIE — Powering Artificial Intelligence (2026)</a>. Inversión, energía, emisiones y capacidad de centros de datos.</li>
+<li><a href="https://www.ilo.org/publications/disruption-without-dividend-how-digital-divide-and-task-differences-split">OIT — Disruption without dividend? (17 marzo 2026)</a>. Exposición laboral a IA generativa en 135 países y desigualdad digital.</li>
+<li><a href="https://unctad.org/es/publication/informe-sobre-la-economia-digital-2024">UNCTAD — Informe sobre la Economía Digital 2024</a>. Huella material, minerales, agua, residuos y desigualdades ecológicas digitales.</li>
+<li><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-e-waste-Monitor-2024.aspx">UIT / UNITAR — Global E-waste Monitor 2024</a>. 62 millones de toneladas de residuos electrónicos en 2022 y recogida formal documentada.</li>
+<li><a href="https://www.unu.edu/inweh/publications/reports/environmental-cost-of-ais-energy-use-carbon-water-and-land-footprints">Universidad de Naciones Unidas — Environmental Cost of AI’s Energy Use (2026)</a>. Huellas ambientales de energía, agua y suelo.</li>
+</ol>
+<p><strong>Nota editorial:</strong> las cifras sobre centros de datos y residuos digitales no son automáticamente cifras atribuibles en exclusiva a la IA. Los datos se presentan con su ámbito original y sus limitaciones. Antes de adoptar este texto como posición institucional definitiva, OWIAT debería realizar revisión factual, jurídica y editorial independiente.</p>
+</div>
+</section>
+<section class="lang" data-lang="en" aria-hidden="true">
+<p class="return"><a href="./index.html">← Back to the OWIAT Observatory</a></p>
+<p class="lead"><strong>The uncomfortable question:</strong> can a technology be called progress when its material and human costs remain invisible to its users and to the communities that bear them?</p>
+<div class="stats">
+<div class="stat"><strong>885 billion litres</strong>Water use associated with data centres in 2025, according to the IEA; not an AI-only figure.</div>
+<div class="stat"><strong>30%</strong>Of existing and planned global data-centre capacity is located in areas of high water stress, according to the IEA.</div>
+<div class="stat"><strong>135 countries</strong>Covered by the ILO–World Bank study on generative AI labour exposure.</div>
+<div class="stat"><strong>62 million tonnes</strong>Of e-waste generated in 2022; only 22.3% documented as formally collected and recycled.</div>
+</div>
+<section class="chapter"><h2>Executive summary</h2>
+<p>Artificial intelligence may appear to live in the cloud, but it depends on physical infrastructure: mines, semiconductor factories, power grids, data centres, water, transport, maintenance and human labour. The digital experience can be instantaneous; its material and social costs are distributed across territories and supply chains that rarely appear on screen.</p>
+<p>This report asks a question of global justice: <strong>who receives AI’s benefits, and who bears its costs?</strong> Available evidence points to growing pressure on electricity and water, mineral supply chains with social and environmental risks, inadequately collected electronic waste, and uneven labour effects across countries. It does not show that every AI system has the same footprint or that every facility necessarily harms its local community.</p>
+<p>The International Energy Agency estimates that water use associated with data centres reached 885 billion litres in 2025, including electricity generation, cooling, chip manufacturing and primary energy supply. Of this total, 240 billion litres were used directly inside data centres. The IEA also says around 30% of existing and planned global data-centre capacity is located in areas of high water stress. These figures concern data centres overall, not AI workloads alone.</p>
+<p>The ILO and World Bank have analysed generative AI exposure across 135 countries: the digital divide may mean some economies experience disruption before they can capture productivity gains. The UN also reports that 62 million tonnes of e-waste were generated in 2022, while only 22.3% was documented as formally collected and recycled in an environmentally sound manner.</p>
+<p><strong>Central thesis:</strong> responsible AI cannot be assessed only by accuracy, speed or profitability. It must also be accountable for water, energy, materials, working conditions, waste, and the distribution of benefits and burdens.</p>
+</section><section class="chapter"><h2>1. The cloud has a location: physical infrastructure</h2>
+<p>The word “cloud” can conceal the geography of the digital economy. Models depend on chips, manufacturing equipment, buildings, high-voltage grids, cooling systems, water, fuels, minerals, logistics and technical workers. Each stage has distinct impacts and takes place under jurisdictions with different laws, resources and oversight capacity.</p>
+<p>The value chain includes mineral extraction and refining; semiconductor manufacturing; data-centre construction and operation; electricity generation and transmission; model training and inference; end-user devices; and repair or end-of-life treatment. A serious assessment must follow the full life cycle rather than looking only at a server’s electricity use.</p>
+<p>Geographic concentration can create investment and jobs, but also tensions over land, water, grids and planning priorities. Local impacts depend on location, technology, scale, energy mix, design and community conditions.</p>
+</section><section class="chapter"><h2>2. Water: a cost that does not appear on screen</h2>
+<p>The IEA’s <a href="https://www.iea.org/files/9bd739f6-e4c8-4d09-902b-4e1eb7eb083f/WorldEnergyOutlook2026.pdf">World Energy Outlook 2026</a> estimates that water use associated with data centres totalled 885 billion litres in 2025. Nearly 40% was associated with electricity generation; around one-quarter with direct cooling; and the remainder with semiconductor manufacturing and primary energy supply. Direct consumption inside data centres was 240 billion litres.</p>
+<p>The IEA says around 30% of existing and planned global data-centre capacity is located in areas of high water stress. This does not mean every facility uses drinking water or necessarily competes with households and agriculture. It does mean location, water source, cooling technology and local transparency are critical.</p>
+<p>There is also a technical trade-off: cooling systems that use less water may require more electricity, particularly in hot climates. A single metric can therefore mislead. Operators should disclose water withdrawal and consumption, source, quality, seasonality, return flows, indirect use associated with electricity and semiconductors, and effects on local basins.</p>
+</section><section class="chapter"><h2>3. Electricity, emissions and who pays for the grid</h2>
+<p>The IEA reports that global data-centre electricity consumption rose by 17% in 2025. Under its Stated Policies Scenario, aggregate data-centre electricity use could reach 1,000 TWh in 2030, with around three-quarters of the growth driven by AI-optimised capacity. This is a conditional projection, not an inevitable outcome.</p>
+<p>Infrastructure may require new lines, substations, transformers, generation and storage. If connection and grid-reinforcement costs are allocated poorly, other consumers may bear part of the bill. The IEA says there is not yet a universal, clear relationship between data-centre expansion and higher electricity prices: outcomes depend on available capacity, consumption profile, flexibility and cost allocation.</p>
+<p>Transparency should distinguish contracted electricity from physically consumed electricity, renewable certificates from actual hourly supply, operational emissions from construction and equipment emissions, and facility data from national averages. It should not attribute the entire footprint of multi-purpose data centres to AI.</p>
+</section><section class="chapter"><h2>4. Minerals, extraction and inequality in value chains</h2>
+<p>Digitalisation requires materials and industrial processes. UN Trade and Development warns that digital expansion increases demand for raw materials, manufacturing and transport, while mineral-exporting countries may capture limited value if they do not develop processing, technology, skilled employment and environmental regulation.</p>
+<p>Extraction can create revenue, infrastructure and opportunity, but also risks: pollution, pressure on water and land, community displacement, unsafe working conditions and biodiversity loss. These risks should not be automatically attributed to every mine or mineral; they require project-, jurisdiction-, operator- and supply-chain-specific evidence.</p>
+<p>OWIAT proposes reasonable traceability of minerals and components, human-rights and environmental due diligence, consultation with affected communities, grievance and remedy mechanisms, and disclosure of local benefits. Producer countries should be able to negotiate technology transfer, training, local processing and fair taxation, rather than having the digital transition reproduce extractive relationships.</p>
+</section><section class="chapter"><h2>5. Invisible labour: data annotation, moderation and jobs</h2>
+<p>AI systems are not built with code alone. Their development and operation can involve data labelling, response evaluation, content moderation, maintenance, cleaning, logistics and support. Some tasks are performed through cross-border contracting and platforms, where employer visibility, stability, pay and psychological support can vary widely.</p>
+<p>ILO research with the World Bank on global generative AI exposure covers 135 countries and around two-thirds of global employment. It identifies an asymmetry: in less-resourced countries, connected workers in tasks exposed to automation may face pressure before workers who could benefit from augmentation have sufficient connectivity and training. The study also warns that measures based only on occupational titles can overstate exposure if actual tasks are not considered.</p>
+<p>The evidence does not justify claiming that AI has caused mass job losses worldwide. It does justify measuring changes in tasks, wages, autonomy, work intensity, entry-level opportunities, subcontracting and occupational health. Companies should identify supplier chains, respect labour standards and provide safe channels for complaints and remedy.</p>
+</section><section class="chapter"><h2>6. Electronic waste: the end of the chain</h2>
+<p>The <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-e-waste-Monitor-2024.aspx">Global E-waste Monitor 2024</a>, produced by UNITAR and ITU, estimates that 62 million tonnes of e-waste were generated worldwide in 2022. Only 22.3% was documented as formally collected and recycled in an environmentally sound manner. Waste generation is growing much faster than formal collection.</p>
+<p>These figures cover electronic waste overall, not AI equipment alone. However, the expansion of servers, accelerators, networks and devices is part of a digital economy that must address durability, repairability, reuse, material recovery and safe end-of-life treatment.</p>
+<p>Cross-border waste movements and informal processing can expose workers and communities to hazardous substances. OWIAT recommends extended producer responsibility, right to repair, modular design, inventories of retired equipment, traceable exports, and support for safe recycling and repair systems.</p>
+</section><section class="chapter"><h2>7. The digital divide: who can benefit?</h2>
+<p>Benefits are not automatic. Productive use of AI requires reliable electricity, connectivity, devices, digital literacy, language representation, institutional capacity and bargaining power. ILO and World Bank research warns that infrastructure gaps can separate those who experience disruption from those able to benefit from augmentation.</p>
+<p>Inclusion is not simply access to an app. It requires affordable access, robust public services, training in local languages, data protection, context-appropriate models and community participation in decisions that affect people.</p>
+<p>Governments should avoid allowing dependence on external platforms to weaken public capacity or exclude small businesses, universities and civil-society organisations. Public procurement should assess portability, interoperability, long-term costs and alternatives.</p>
+</section><section class="chapter"><h2>8. Environmental justice and community participation</h2>
+<p>A global average can conceal an intense local burden. A data centre may represent a small share of national statistics yet compete for water, land or grid capacity in a particular area. It may also bring jobs, investment, taxes and infrastructure improvements. The questions are who decides, who benefits, who bears the risks, and what information is available before approval.</p>
+<p>OWIAT proposes that large digital infrastructure projects publish accessible environmental and social assessments, siting alternatives, expected and actual consumption, emergency plans, cumulative impacts, employment and tax commitments, and participation and grievance mechanisms.</p>
+<p>Consultation should not be reduced to an information meeting after decisions have effectively been made. Communities need time, independent data, accessible translation and a meaningful ability to influence conditions, mitigation or alternatives.</p>
+</section><section class="chapter"><h2>9. What we still do not know</h2>
+<p>Major gaps remain: many companies do not publish comparable facility-level data; water and energy estimates use different boundaries; training and inference footprints are mixed together; mineral data do not always identify final destinations; and working conditions in subcontracting chains are difficult to trace.</p>
+<p>Missing data do not automatically prove harm or the absence of harm. They mean strong claims cannot be verified. OWIAT will distinguish measured data, modelled estimates, projections, testimonies, allegations and confirmed findings. Every figure should state its year, unit, geography, coverage and limitations.</p>
+</section><section class="chapter"><h2>10. OWIAT proposal: a public impact passport</h2>
+<p>OWIAT proposes a <strong>Public Impact Passport for AI Infrastructure</strong>, proportionately applicable to high-impact data centres and supply chains. It should include:</p>
+<ul>
+<li>Operator identity, relevant ownership, location and facility purpose.</li>
+<li>Electricity: annual and aggregated hourly consumption, sources, emissions, grid connection and reinforcement costs.</li>
+<li>Water: withdrawal and consumption, source, basin, quality, return flows, water stress and indirect use.</li>
+<li>Materials: key components, available traceability and supplier due diligence.</li>
+<li>Labour: direct and indirect employment, subcontracting, labour standards and grievance channels.</li>
+<li>Waste: lifespan, repair, reuse, recycling and destination of retired equipment.</li>
+<li>Local impact: cumulative assessment, consultation, commitments and compliance.</li>
+<li>Verification: methodology, independent auditor, update date and corrections log.</li>
+</ul>
+<p>Disclosure must protect personal data, legitimate trade secrets and physical security. Withheld information should be justified, specific and reviewable. Confidentiality must not become a blanket exemption from accountability.</p>
+</section><section class="chapter"><h2>11. OWIAT Index of Material and Digital Justice</h2>
+<p>As an initial proposal, OWIAT suggests seven dimensions scored from 0 to 4: 0 no evidence; 1 formal commitment; 2 partial evidence; 3 documented and verifiable practice; 4 independent, periodic verification with public results.</p>
+<ol>
+<li>Material transparency: energy, water, emissions, location and methodological limits.</li>
+<li>Water and energy justice: local stress, grid costs and consumer protection.</li>
+<li>Supply chain: traceability, due diligence and remedy.</li>
+<li>Decent work: contracting, wages, safety, autonomy and complaints.</li>
+<li>Circular economy: durability, repair, reuse and waste.</li>
+<li>Benefit sharing: local jobs, training, taxation and value added.</li>
+<li>Participation and accountability: consultation, audit, response and corrections.</li>
+</ol>
+<p>Proposed maximum: 28 points. No comparative ranking should be published before pilots, sector-specific evidence rules, bias review and independent appeals are established. A score is not a certification and does not replace permits, inspections or technical audits.</p>
+</section><section class="chapter"><h2>12. Roadmap and commitments</h2>
+<p><strong>First 12 months:</strong> publish the methodology; open an international consultation; build a pilot sample of facilities using public data; interview communities, workers, unions, researchers and operators; and publish a register of information gaps.</p>
+<p><strong>Months 12–36:</strong> expand the study by region and supply chain; build partnerships with universities and environmental and labour organisations; develop comparable indicators; and submit the index to external review before any ranking.</p>
+<p><strong>Independence commitments:</strong> disclose funding and conflicts of interest; never sell findings; separate research from fundraising; offer a right of reply; protect sources and personal data; document corrections; and never present allegations as proven facts.</p>
+</section><section class="chapter"><h2>Conclusion: technology is not just if it externalises its costs</h2>
+<p>AI can help discover medicines, improve public services, support science and reduce dangerous tasks. But its value should not be measured only by computing capacity or economic growth. It also matters how much water is available to a community, what electricity households pay for, whether mineral workers and data annotators are safe, and what happens to discarded equipment.</p>
+<p>Technological progress is more legitimate when those who bear its costs can understand them, debate them and demand action. Innovation is not weakened by transparency; it earns trust when impacts are measured and benefits are shared.</p>
+<p><strong>OWIAT statement:</strong> No AI should be considered truly advanced if its progress depends on hiding the human, social or environmental costs borne by others. Technology in the service of humanity requires justice beyond the screen.</p>
+</section><section class="chapter"><h2>Questions for citizens</h2>
+<ol>
+<li>How much water and electricity does the digital infrastructure behind this service use?</li>
+<li>Who pays for new grid connections and upgrades?</li>
+<li>Which communities bear cumulative impacts, and were they involved before decisions were made?</li>
+<li>Where do minerals come from, and what due diligence has been applied?</li>
+<li>Which workers develop, moderate and maintain these systems, and under what conditions?</li>
+<li>What happens to servers and devices when they are replaced?</li>
+<li>Which economic, tax and employment benefits remain locally?</li>
+<li>Which figures are measured, which are estimated, and who verifies them?</li>
+</ol>
+</section><section class="chapter"><h2>Methodology, scope and limitations</h2>
+<p>International documentary research based on institutional sources available as of 2 December 2026. Main sources include the International Energy Agency, International Labour Organization, World Bank, UN Trade and Development, International Telecommunication Union and UNITAR. Data-centre figures cover digital infrastructure overall unless stated otherwise; they must not be interpreted as the footprint of AI alone. E-waste figures cover electrical and electronic equipment generally. Labour studies estimate exposure and potential effects; they are not counts of job losses caused by AI.</p>
+<p>Projections depend on scenarios and assumptions. Global averages do not automatically describe a specific facility. This document is not a company audit, project impact assessment or legal advice. Specific cases require local data, inspection and independent review. OWIAT proposals are recommendations, not general legal obligations.</p>
+<p><strong>Cut-off date:</strong> 2 December 2026. <strong>Recommended review:</strong> within six months or earlier if relevant new evidence emerges.</p>
+</section>
+<div class="sources">
+<h2>Fuentes principales / Principal sources</h2>
+<ol>
+<li><a href="https://www.iea.org/files/9bd739f6-e4c8-4d09-902b-4e1eb7eb083f/WorldEnergyOutlook2026.pdf">IEA — World Energy Outlook 2026</a>. Data-centre water consumption, water stress, electricity and infrastructure growth.</li>
+<li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA — Powering Artificial Intelligence (2026)</a>. Investment, energy, emissions and data-centre capacity.</li>
+<li><a href="https://www.ilo.org/publications/disruption-without-dividend-how-digital-divide-and-task-differences-split">ILO — Disruption without dividend? (17 March 2026)</a>. Generative AI labour exposure across 135 countries and digital inequality.</li>
+<li><a href="https://unctad.org/publication/digital-economy-report-2024">UNCTAD — Digital Economy Report 2024</a>. Material footprint, minerals, water, waste and digital ecological inequalities.</li>
+<li><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-e-waste-Monitor-2024.aspx">ITU / UNITAR — Global E-waste Monitor 2024</a>. 62 million tonnes of e-waste generated in 2022 and documented formal collection.</li>
+<li><a href="https://www.unu.edu/inweh/publications/reports/environmental-cost-of-ais-energy-use-carbon-water-and-land-footprints">United Nations University — Environmental Cost of AI’s Energy Use (2026)</a>. Environmental footprints of energy, water and land.</li>
+</ol>
+<p><strong>Editorial note:</strong> data-centre and digital-waste figures are not automatically attributable to AI alone. Figures are presented with their original scope and limitations. Before adopting this text as a definitive institutional position, OWIAT should conduct independent factual, legal and editorial review.</p>
+</div>
+</section>
+</main>
+<footer>
+<p><a href="./index.html">← Volver al Observatorio OWIAT / Back to the OWIAT Observatory</a></p>
+<strong>OWIAT — Observatorio Mundial de Inteligencia Artificial y Transparencia</strong><br>
+La tecnología al servicio de la humanidad. · Technology in the service of humanity.<br>
+Investigación Mundial 004 · Versión 1.0 · 2 de diciembre de 2026.
+</footer>
+</body></html>

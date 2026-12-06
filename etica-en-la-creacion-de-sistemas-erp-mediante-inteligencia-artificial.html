@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OWIAT: informe sobre ética en la creación de sistemas ERP mediante inteligencia artificial, en español e inglés.">
+<title>OWIAT | Ética en ERP e IA</title>
+<style>
+
+:root{--navy:#17365d;--blue:#2867a0;--ink:#263445;--muted:#607086;--bg:#f2f5f9;--line:#dce4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#102947,#24558a);color:#fff;padding:42px 20px}
+.hero,.wrap{max-width:980px;margin:auto}.toplink{display:inline-block;color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:7px;padding:8px 13px;margin-bottom:22px;font-weight:700}
+.toplink:hover{background:#ffffff18}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:#c9d9eb;font-weight:700}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:12px 0}
+header p{color:#e0eaf5;margin:8px 0}.wrap{padding:30px 20px 55px}
+article,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 25px #17365d0b}
+h2{color:var(--navy);font-size:1.55rem;margin:38px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+h2:first-child{margin-top:0}h3{color:#24558a;margin:26px 0 8px;font-size:1.12rem}
+p{margin:10px 0}li{margin:7px 0}a{color:var(--blue)}.callout{background:#edf4fb;border-left:4px solid #3478b9;padding:14px 18px;margin:18px 0;border-radius:0 7px 7px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#eaf0f7;color:var(--navy)}
+footer{text-align:center;color:#dce8f5;background:#102947;padding:24px 15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.button{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}.button.secondary{background:#eaf0f7;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;transition:.15s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 25px #17365d14}.card h2{border:0;margin:0 0 8px;padding:0;font-size:1.25rem}.muted{color:var(--muted);font-size:.92rem}
+@media(max-width:600px){header{padding:30px 18px}.wrap{padding:18px 12px 35px}article,.panel{padding:20px 16px}table{font-size:.84rem}th,td{padding:8px}}
+
+.view[hidden]{display:none!important}
+.langbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.langbar button{border:0;border-radius:8px;padding:11px 16px;background:#eaf0f7;color:#17365d;font-weight:700;cursor:pointer}
+.langbar button.active{background:#17365d;color:#fff}
+.home-title{color:#17365d;border:0;margin:0 0 12px;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <a class="toplink" href="https://owiat.github.io/" target="_blank" rel="noopener">← Volver a OWIAT</a>
+    <div class="eyebrow">OWIAT · Investigación y tecnología</div>
+    <h1>Ética en la creación de sistemas ERP mediante Inteligencia Artificial</h1>
+    <p>Informe bilingüe · Selecciona un idioma para abrir su informe independiente.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="view panel">
+    <div class="eyebrow" style="color:#2867a0">INFORME BILINGÜE / BILINGUAL REPORT</div>
+    <h2 class="home-title">Seleccionar idioma / Select language</h2>
+    <p class="muted">Los informes se muestran por separado. Puedes cambiar de idioma o volver a esta portada en cualquier momento.</p>
+    <div class="cards">
+      <a class="card" href="#espanol" onclick="showView('es');return false;">
+        <div class="eyebrow" style="color:#2867a0">ESPAÑOL</div>
+        <h2>Informe en español</h2>
+        <p>La ética en el desarrollo de sistemas ERP mediante inteligencia artificial.</p>
+        <strong>Abrir informe →</strong>
+      </a>
+      <a class="card" href="#english" onclick="showView('en');return false;" lang="en">
+        <div class="eyebrow" style="color:#2867a0">ENGLISH</div>
+        <h2>English report</h2>
+        <p>Ethics in the development of ERP systems using artificial intelligence.</p>
+        <strong>Open report →</strong>
+      </a>
+    </div>
+  </section>
+
+  <section id="spanish-report" class="view" hidden lang="es">
+    <div class="langbar">
+      
+      <button type="button" class="active">Español</button>
+      <button type="button" onclick="showView('en')">English</button>
+    </div>
+    <article>
+      <div class="eyebrow" style="color:#2867a0">INFORME ACADÉMICO Y TECNOLÓGICO · OWIAT</div>
+      <h2 class="home-title">La ética en la creación de sistemas ERP mediante Inteligencia Artificial</h2>
+      <article>
+<h2>1. Introducción</h2>
+<p>La inteligencia artificial (IA) está transformando el desarrollo de software y, especialmente, la creación y el funcionamiento de sistemas ERP (<em>Enterprise Resource Planning</em>), o sistemas de planificación de recursos empresariales. Estas plataformas integran áreas como contabilidad, recursos humanos, compras, ventas, inventario, producción y logística.</p>
+<p>La IA puede ayudar a analizar requisitos, generar y revisar código, automatizar tareas, detectar patrones y apoyar la toma de decisiones. Sin embargo, su uso también plantea cuestiones éticas relacionadas con la privacidad, la seguridad, la transparencia, la responsabilidad, la igualdad y el impacto sobre el empleo.</p>
+<p>Por ello, un ERP desarrollado con ayuda de IA no debe evaluarse únicamente por su eficiencia o coste, sino también por el respeto a los derechos de las personas y por la fiabilidad de sus resultados.</p>
+
+<h2>2. ¿Qué significa crear un ERP mediante IA?</h2>
+<p>La IA puede intervenir en distintas fases del ciclo de vida de un ERP:</p>
+<ul><li><strong>Análisis de requisitos:</strong> organizar necesidades y proponer funcionalidades.</li><li><strong>Programación:</strong> sugerir código, pruebas y documentación.</li><li><strong>Diseño de procesos:</strong> proponer flujos de trabajo y automatizaciones.</li><li><strong>Análisis de datos:</strong> detectar tendencias y generar previsiones.</li><li><strong>Operación:</strong> asistir en tareas de inventario, compras, contabilidad o atención al cliente.</li></ul>
+<p>La IA debe entenderse como una herramienta de apoyo. El equipo responsable debe revisar el código, validar los resultados y mantener el control sobre las decisiones relevantes.</p>
+
+<h2>3. Principales desafíos éticos</h2>
+<h3>3.1 Privacidad y protección de datos</h3>
+<p>Los ERP pueden contener datos personales de empleados y clientes, nóminas, contratos, información financiera y datos comerciales. Introducir información confidencial en herramientas externas de IA puede generar riesgos de uso no autorizado, conservación excesiva o exposición a terceros.</p>
+<div class="callout"><strong>Buena práctica:</strong> aplicar minimización de datos, limitar los accesos, definir finalidades legítimas y utilizar entornos aprobados por la organización. No deben introducirse datos reales sensibles en herramientas de IA sin autorización y garantías adecuadas.</div>
+<h3>3.2 Transparencia y explicabilidad</h3>
+<p>Una recomendación algorítmica puede influir en compras, previsiones, asignación de recursos o evaluación de personal. Los usuarios necesitan saber cuándo interviene la IA, qué información utiliza y cuáles son las limitaciones de sus resultados.</p>
+<div class="callout"><strong>Buena práctica:</strong> documentar las funciones de IA, explicar los criterios relevantes y ofrecer vías para cuestionar o revisar recomendaciones importantes.</div>
+<h3>3.3 Sesgos y discriminación</h3>
+<p>Los datos históricos pueden reflejar desigualdades. Si un ERP utiliza IA para selección, evaluación o asignación de turnos, un modelo mal diseñado podría reproducir o amplificar esos sesgos.</p>
+<div class="callout"><strong>Buena práctica:</strong> evaluar la calidad y representatividad de los datos, probar los resultados en distintos grupos y realizar auditorías periódicas.</div>
+<h3>3.4 Responsabilidad ante errores</h3>
+<p>Un error puede generar facturas incorrectas, pagos indebidos, fallos de inventario o decisiones perjudiciales para empleados y clientes. Que el código o la recomendación proceda de una IA no elimina la responsabilidad de quienes desarrollan, suministran o utilizan el sistema.</p>
+<div class="callout"><strong>Buena práctica:</strong> asignar responsables, conservar registros, probar los cambios y establecer procedimientos de corrección, reclamación y recuperación.</div>
+<h3>3.5 Ciberseguridad</h3>
+<p>Un ERP concentra información valiosa y conecta numerosos procesos. El código generado por IA puede contener errores o vulnerabilidades si se integra sin revisión. Entre los riesgos figuran accesos indebidos, filtraciones, ransomware y permisos mal configurados.</p>
+<div class="callout"><strong>Buena práctica:</strong> aplicar desarrollo seguro, control de accesos por función, cifrado, copias de seguridad, pruebas de vulnerabilidad y gestión de actualizaciones.</div>
+<h3>3.6 Impacto sobre el empleo</h3>
+<p>La automatización puede transformar tareas administrativas, contables y de recursos humanos. Puede aumentar la productividad, pero también generar incertidumbre o exigir nuevas competencias.</p>
+<p>Una implantación responsable debe informar a las personas afectadas, ofrecer formación y valorar cómo se redistribuirá el trabajo. Las decisiones laborales importantes no deberían delegarse ciegamente en un algoritmo.</p>
+<h3>3.7 Dependencia tecnológica y propiedad intelectual</h3>
+<p>El uso de modelos externos, plataformas en la nube y servicios propietarios puede crear dependencia de proveedores. Además, el código generado puede estar sujeto a licencias o derechos de terceros.</p>
+<p>Conviene revisar las condiciones contractuales, documentar componentes y dependencias, comprobar las licencias y planificar la portabilidad de los datos y del sistema.</p>
+
+<h2>4. Principios éticos para un ERP con IA</h2>
+<table><thead><tr><th>Principio</th><th>Aplicación práctica</th></tr></thead><tbody>
+<tr><td>Privacidad</td><td>Tratar solo los datos necesarios y protegerlos durante todo su ciclo de vida.</td></tr>
+<tr><td>Transparencia</td><td>Informar de cuándo y cómo interviene la IA.</td></tr>
+<tr><td>Equidad</td><td>Prevenir sesgos y resultados discriminatorios.</td></tr>
+<tr><td>Responsabilidad</td><td>Identificar responsables y mantener trazabilidad.</td></tr>
+<tr><td>Seguridad</td><td>Proteger sistemas, cuentas, integraciones y copias de seguridad.</td></tr>
+<tr><td>Supervisión humana</td><td>Permitir revisión y corrección de decisiones relevantes.</td></tr>
+<tr><td>Fiabilidad</td><td>Validar la precisión, robustez y calidad del sistema.</td></tr>
+<tr><td>Sostenibilidad</td><td>Considerar el consumo energético y el uso eficiente de recursos.</td></tr>
+</tbody></table>
+
+<h2>5. Marco legal y normativo en España y la Unión Europea</h2>
+<h3>5.1 Reglamento General de Protección de Datos (RGPD)</h3>
+<p>El Reglamento (UE) 2016/679 establece principios y obligaciones para el tratamiento de datos personales, entre ellos licitud, transparencia, limitación de la finalidad, minimización, exactitud, conservación limitada, integridad y confidencialidad. Un ERP debe incorporar medidas técnicas y organizativas adecuadas y respetar los derechos de las personas.</p>
+<p>Texto oficial: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Reglamento (UE) 2016/679</a>.</p>
+<h3>5.2 Reglamento Europeo de Inteligencia Artificial (AI Act)</h3>
+<p>El Reglamento (UE) 2024/1689 establece obligaciones para determinados sistemas de IA en función de su categoría y riesgo. Algunas aplicaciones relacionadas con el empleo —por ejemplo, ciertos usos para selección o evaluación de trabajadores— pueden estar clasificadas como de alto riesgo. La clasificación depende del uso previsto y de las excepciones aplicables: no todo ERP que incorpore IA es automáticamente de alto riesgo.</p>
+<p>Las obligaciones aplicables pueden incluir gestión de riesgos, calidad de datos, documentación técnica, registros, transparencia, supervisión humana y requisitos de precisión y ciberseguridad. Deben comprobarse las fechas de aplicación y las obligaciones concretas para cada caso.</p>
+<p>Texto oficial: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Reglamento (UE) 2024/1689</a>.</p>
+<h3>5.3 Propiedad intelectual y licencias</h3>
+<p>El proyecto debe revisar las licencias de bibliotecas, componentes y herramientas, así como las condiciones de uso de los servicios de IA. Es recomendable mantener un inventario de dependencias y verificar el origen y los derechos de uso del código incorporado.</p>
+
+<h2>6. Buenas prácticas para desarrollar un ERP ético</h2>
+<ol><li>Incorporar privacidad y seguridad desde el diseño.</li><li>Definir qué tareas puede realizar la IA y cuáles requieren aprobación humana.</li><li>Revisar y probar el código generado antes de desplegarlo.</li><li>Auditar periódicamente los resultados para detectar sesgos y errores.</li><li>Documentar modelos, datos, versiones, cambios y decisiones.</li><li>Limitar permisos según las funciones de cada usuario.</li><li>Proteger integraciones, credenciales y datos mediante controles adecuados.</li><li>Formar a empleados y administradores del sistema.</li><li>Preparar copias de seguridad, recuperación y respuesta a incidentes.</li><li>Evaluar el impacto social, económico y ambiental del proyecto.</li></ol>
+
+<h2>7. Ejemplo práctico</h2>
+<p>Imaginemos una empresa que incorpora IA a su ERP para apoyar la contabilidad, las ventas, el inventario y los recursos humanos.</p>
+<table><thead><tr><th>Situación</th><th>Respuesta responsable</th></tr></thead><tbody>
+<tr><td>La herramienta procesa datos personales.</td><td>Limitar los datos y accesos; comprobar la base jurídica y las condiciones del proveedor.</td></tr>
+<tr><td>La IA propone una nómina o asiento contable.</td><td>Verificar cálculos y exigir aprobación antes de contabilizar o pagar.</td></tr>
+<tr><td>El sistema recomienda candidatos o evalúa empleados.</td><td>Analizar la normativa aplicable, auditar sesgos y mantener supervisión humana significativa.</td></tr>
+<tr><td>Se detecta una vulnerabilidad.</td><td>Activar el protocolo de incidentes, corregirla y evaluar posibles impactos.</td></tr>
+<tr><td>La automatización cambia funciones laborales.</td><td>Informar, formar y planificar una transición justa.</td></tr>
+</tbody></table>
+<p>El ejemplo muestra que los beneficios de la IA dependen de controles técnicos, organizativos y humanos adecuados.</p>
+
+<h2>8. Beneficios de una aplicación responsable</h2>
+<ul><li>Mayor confianza de empleados, clientes y proveedores.</li><li>Reducción de errores y riesgos operativos.</li><li>Mejor protección de la información.</li><li>Mayor trazabilidad y capacidad de auditoría.</li><li>Menor riesgo de discriminación.</li><li>Mejor preparación para cumplir obligaciones legales.</li><li>Innovación más sostenible y alineada con los valores de la organización.</li></ul>
+
+<h2>9. Conclusiones</h2>
+<p>La inteligencia artificial ofrece oportunidades importantes para crear y mejorar sistemas ERP: puede apoyar la programación, automatizar procesos, analizar información y optimizar recursos. No obstante, también introduce riesgos relacionados con la privacidad, la seguridad, los sesgos, la dependencia tecnológica y el impacto laboral.</p>
+<p>La ética debe integrarse durante todo el ciclo de vida del ERP, desde la selección de herramientas y el diseño hasta las pruebas, el despliegue y el mantenimiento. La supervisión humana, la documentación, las auditorías y la asignación clara de responsabilidades son elementos esenciales.</p>
+<div class="callout"><strong>Conclusión final:</strong> un ERP desarrollado con IA no es responsable solo porque sea eficiente. Debe ser seguro, justo, transparente, fiable y respetuoso con los derechos de las personas. La IA debe apoyar el criterio humano, no sustituir la responsabilidad de las personas y organizaciones.</div>
+
+<h2>10. Bibliografía y fuentes</h2>
+<ol><li>Unión Europea (2016). <em>Reglamento (UE) 2016/679, Reglamento General de Protección de Datos.</em> <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li><li>Unión Europea (2024). <em>Reglamento (UE) 2024/1689, Reglamento de Inteligencia Artificial.</em> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li><li>Comisión Europea. <em>Regulatory framework for artificial intelligence.</em> <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">Comisión Europea</a>.</li><li>NIST (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0).</em> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST</a>.</li></ol>
+<p class="muted">Nota: este informe tiene finalidad informativa y académica; no constituye asesoramiento jurídico. La aplicación de las normas debe evaluarse según el sistema, su finalidad y el contexto concreto.</p>
+
+
+</article>
+      <div class="actions"><a class="button" href="https://owiat.github.io/" target="_blank" rel="noopener">OWIAT</a></div>
+    </article>
+  </section>
+
+  <section id="english-report" class="view" hidden lang="en">
+    <div class="langbar">
+            <button type="button" onclick="showView('es')">Español</button>
+      <button type="button" class="active">English</button>
+    </div>
+    <article>
+      <div class="eyebrow" style="color:#2867a0">ACADEMIC AND TECHNOLOGICAL REPORT · OWIAT</div>
+      <h2 class="home-title">Ethics in the Development of ERP Systems Using Artificial Intelligence</h2>
+      <article>
+<h2>1. Introduction</h2>
+<p>Artificial intelligence (AI) is transforming software development, particularly the creation and operation of ERP systems (Enterprise Resource Planning). These platforms integrate business areas such as accounting, human resources, purchasing, sales, inventory, production and logistics.</p>
+<p>AI can help analyze requirements, generate and review code, automate tasks, identify patterns and support decision-making. However, its use also raises ethical issues involving privacy, security, transparency, accountability, fairness and the impact on employment.</p>
+<p>An ERP developed with AI should therefore be assessed not only in terms of efficiency and cost, but also by how well it respects people's rights and produces reliable results.</p>
+
+<h2>2. What does it mean to develop an ERP using AI?</h2>
+<p>AI may be involved in several stages of an ERP's lifecycle:</p>
+<ul><li><strong>Requirements analysis:</strong> organizing business needs and suggesting features.</li><li><strong>Programming:</strong> suggesting code, tests and documentation.</li><li><strong>Process design:</strong> proposing workflows and automation.</li><li><strong>Data analysis:</strong> identifying trends and producing forecasts.</li><li><strong>Operations:</strong> assisting with inventory, purchasing, accounting or customer service.</li></ul>
+<p>AI should be treated as a supporting tool. The responsible team must review code, validate outputs and retain control over significant decisions.</p>
+
+<h2>3. Main ethical challenges</h2>
+<h3>3.1 Privacy and data protection</h3>
+<p>ERP systems may contain personal data about employees and customers, payroll records, contracts, financial information and commercial data. Entering confidential information into external AI tools may create risks of unauthorized use, excessive retention or disclosure to third parties.</p>
+<div class="callout"><strong>Good practice:</strong> apply data minimization, restrict access, define legitimate purposes and use organization-approved environments. Sensitive real-world data should not be entered into AI tools without authorization and appropriate safeguards.</div>
+<h3>3.2 Transparency and explainability</h3>
+<p>Algorithmic recommendations may influence purchasing, forecasts, resource allocation or employee assessment. Users need to know when AI is involved, what information it uses and what the limitations of its outputs are.</p>
+<div class="callout"><strong>Good practice:</strong> document AI features, explain relevant criteria and provide ways to challenge or review important recommendations.</div>
+<h3>3.3 Bias and discrimination</h3>
+<p>Historical data may reflect existing inequalities. If an ERP uses AI for recruitment, assessment or shift allocation, a poorly designed model could reproduce or amplify those biases.</p>
+<div class="callout"><strong>Good practice:</strong> assess data quality and representativeness, test outcomes across different groups and conduct periodic audits.</div>
+<h3>3.4 Accountability for errors</h3>
+<p>An error may cause incorrect invoices, improper payments, inventory failures or harmful decisions affecting employees and customers. The fact that code or a recommendation came from AI does not remove the responsibility of those who develop, supply or use the system.</p>
+<div class="callout"><strong>Good practice:</strong> assign accountable owners, keep records, test changes and establish correction, complaint and recovery procedures.</div>
+<h3>3.5 Cybersecurity</h3>
+<p>An ERP concentrates valuable information and connects many business processes. AI-generated code may contain errors or vulnerabilities if integrated without review. Risks include unauthorized access, data breaches, ransomware and incorrectly configured permissions.</p>
+<div class="callout"><strong>Good practice:</strong> apply secure development practices, role-based access controls, encryption, backups, vulnerability testing and update management.</div>
+<h3>3.6 Impact on employment</h3>
+<p>Automation can change administrative, accounting and human-resources tasks. It may increase productivity, but it can also create uncertainty or require new skills.</p>
+<p>A responsible implementation should inform affected people, provide training and consider how work will be redistributed. Important employment decisions should not be blindly delegated to an algorithm.</p>
+<h3>3.7 Technological dependence and intellectual property</h3>
+<p>Using external models, cloud platforms and proprietary services can create vendor dependence. AI-generated code may also be subject to third-party licenses or rights.</p>
+<p>Organizations should review contractual terms, document components and dependencies, check licenses and plan for data and system portability.</p>
+
+<h2>4. Ethical principles for AI-powered ERP</h2>
+<table><thead><tr><th>Principle</th><th>Practical application</th></tr></thead><tbody>
+<tr><td>Privacy</td><td>Process only necessary data and protect it throughout its lifecycle.</td></tr>
+<tr><td>Transparency</td><td>Explain when and how AI is involved.</td></tr>
+<tr><td>Fairness</td><td>Prevent bias and discriminatory outcomes.</td></tr>
+<tr><td>Accountability</td><td>Identify responsible parties and maintain traceability.</td></tr>
+<tr><td>Security</td><td>Protect systems, accounts, integrations and backups.</td></tr>
+<tr><td>Human oversight</td><td>Enable review and correction of significant decisions.</td></tr>
+<tr><td>Reliability</td><td>Validate system accuracy, robustness and quality.</td></tr>
+<tr><td>Sustainability</td><td>Consider energy consumption and efficient resource use.</td></tr>
+</tbody></table>
+
+<h2>5. Legal and regulatory framework in Spain and the European Union</h2>
+<h3>5.1 General Data Protection Regulation (GDPR)</h3>
+<p>Regulation (EU) 2016/679 establishes principles and obligations for processing personal data, including lawfulness, transparency, purpose limitation, data minimization, accuracy, storage limitation, integrity and confidentiality. An ERP must implement appropriate technical and organizational measures and respect individuals' rights.</p>
+<p>Official text: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679</a>.</p>
+<h3>5.2 European Artificial Intelligence Act (AI Act)</h3>
+<p>Regulation (EU) 2024/1689 establishes obligations for certain AI systems according to their category and risk. Some employment-related applications — for example, certain uses in recruitment or worker evaluation — may be classified as high-risk. Classification depends on the intended use and applicable exceptions: not every ERP incorporating AI is automatically high-risk.</p>
+<p>Applicable obligations may include risk management, data quality, technical documentation, record-keeping, transparency, human oversight, and accuracy and cybersecurity requirements. The relevant application dates and specific obligations should be checked for each use case.</p>
+<p>Official text: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689</a>.</p>
+<h3>5.3 Intellectual property and licensing</h3>
+<p>The project should review licenses for libraries, components and tools, as well as the terms of AI services. Maintaining a dependency inventory and verifying the origin and usage rights of incorporated code is recommended.</p>
+
+<h2>6. Best practices for developing an ethical ERP</h2>
+<ol><li>Build privacy and security into the design.</li><li>Define which tasks AI may perform and which require human approval.</li><li>Review and test generated code before deployment.</li><li>Audit outputs regularly to detect bias and errors.</li><li>Document models, data, versions, changes and decisions.</li><li>Restrict permissions according to each user's role.</li><li>Protect integrations, credentials and data with appropriate controls.</li><li>Train employees and system administrators.</li><li>Prepare backups, recovery procedures and incident response plans.</li><li>Assess the project's social, economic and environmental impact.</li></ol>
+
+<h2>7. Practical example</h2>
+<p>Imagine a company incorporating AI into its ERP to support accounting, sales, inventory and human resources.</p>
+<table><thead><tr><th>Situation</th><th>Responsible response</th></tr></thead><tbody>
+<tr><td>The tool processes personal data.</td><td>Limit data and access; verify the legal basis and provider terms.</td></tr>
+<tr><td>AI proposes a payroll calculation or accounting entry.</td><td>Verify calculations and require approval before posting or payment.</td></tr>
+<tr><td>The system recommends candidates or evaluates employees.</td><td>Assess applicable law, audit for bias and maintain meaningful human oversight.</td></tr>
+<tr><td>A vulnerability is detected.</td><td>Activate incident procedures, fix it and assess possible impacts.</td></tr>
+<tr><td>Automation changes job roles.</td><td>Inform and train staff and plan a fair transition.</td></tr>
+</tbody></table>
+<p>This example shows that the benefits of AI depend on appropriate technical, organizational and human controls.</p>
+
+<h2>8. Benefits of responsible implementation</h2>
+<ul><li>Greater trust among employees, customers and suppliers.</li><li>Fewer errors and operational risks.</li><li>Better information protection.</li><li>Improved traceability and auditability.</li><li>Lower risk of discrimination.</li><li>Better preparation for legal compliance.</li><li>More sustainable innovation aligned with organizational values.</li></ul>
+
+<h2>9. Conclusions</h2>
+<p>Artificial intelligence offers important opportunities to create and improve ERP systems: it can support programming, automate processes, analyze information and optimize resources. However, it also introduces risks involving privacy, security, bias, technological dependence and employment impacts.</p>
+<p>Ethics must be integrated throughout the ERP lifecycle, from tool selection and design to testing, deployment and maintenance. Human oversight, documentation, audits and clear accountability are essential.</p>
+<div class="callout"><strong>Final conclusion:</strong> an AI-developed ERP is not responsible simply because it is efficient. It must be secure, fair, transparent, reliable and respectful of people's rights. AI should support human judgment, not replace the responsibility of individuals and organizations.</div>
+
+<h2>10. References and sources</h2>
+<ol><li>European Union (2016). <em>Regulation (EU) 2016/679, General Data Protection Regulation.</em> <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li><li>European Union (2024). <em>Regulation (EU) 2024/1689, Artificial Intelligence Act.</em> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li><li>European Commission. <em>Regulatory framework for artificial intelligence.</em> <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">European Commission</a>.</li><li>NIST (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0).</em> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST</a>.</li></ol>
+<p class="muted">Note: this report is for informational and academic purposes and does not constitute legal advice. Applicable requirements should be assessed in light of the specific system, its purpose and context.</p>
+
+
+</article>
+      <div class="actions"><a class="button" href="https://owiat.github.io/" target="_blank" rel="noopener">OWIAT</a></div>
+    </article>
+  </section>
+</main>
+
+<footer><strong>OWIAT</strong> · La tecnología al servicio de la humanidad<br><a href="./index.html">Inicio / Home</a> · <a href="./observatorio.html">Observatorio / Observatory</a> · <a href="#top">Volver arriba / Back to top</a></footer>
+
+<script>
+function showView(which) {
+  const views = {
+    home: document.getElementById('home'),
+    es: document.getElementById('spanish-report'),
+    en: document.getElementById('english-report')
+  };
+  Object.keys(views).forEach(key => views[key].hidden = key !== which);
+  document.documentElement.lang = which === 'en' ? 'en' : 'es';
+  window.scrollTo({top: 0, behavior: 'instant'});
+  if (which === 'es') history.replaceState(null, '', '#espanol');
+  else if (which === 'en') history.replaceState(null, '', '#english');
+  else history.replaceState(null, '', location.pathname);
+}
+window.addEventListener('load', () => {
+  if (location.hash === '#espanol') showView('es');
+  else if (location.hash === '#english') showView('en');
+});
+</script>
+</body>
+</html>
