@@ -22,12 +22,35 @@ footer{background:#0d1e30;color:#d3dde5;padding:54px 0 25px}.footgrid{display:gr
 .notice{font-size:.8rem;color:#71808d;margin-top:14px}
 @media(max-width:900px){nav{display:none;position:absolute;left:0;right:0;top:78px;background:white;padding:20px;width:100%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}.intro-grid{grid-template-columns:1fr}.cards,.pillars{grid-template-columns:1fr 1fr}.hero-inner{padding:82px 0 90px}}
 @media(max-width:620px){.wrap{width:min(100% - 30px,var(--max))}.brand small{max-width:175px}.hero-inner{padding:68px 0 76px}.cards,.pillars,.principles,.footgrid{grid-template-columns:1fr}.cta{padding:28px;align-items:flex-start;flex-direction:column}section{padding:62px 0}.statement{padding:25px}.nav-actions{margin-left:auto}}
+
+/* Ambos logotipos ocupan exactamente el mismo espacio */
+#logo-owiat {
+  display: block;
+  width: 220px;
+  height: 110px;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 0 220px;
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap nav" id="nav">
-  <a class="brand" href="#inicio" aria-label="OWIAT, inicio"><span class="mark">O</span><span><strong>OWIAT</strong><small data-es="Observatorio Mundial de Inteligencia Artificial y Transparencia" data-en="World Observatory for Artificial Intelligence and Transparency">Observatorio Mundial de Inteligencia Artificial y Transparencia</small></span></a>
+
+
+<img
+  id="logo-owiat"
+  src="logo.png"
+  alt="OWIAT — Observatorio Mundial de Inteligencia Artificial y Transparencia"
+  width="220" height="110"
+>
+
+
+
+
+
+  
   <nav>
    <a href="#nosotros" data-es="Quienes somos" data-en="About">Quienes somos</a>
    <a href="#principios" data-es="Principios" data-en="Principles">Principios</a>
@@ -121,9 +144,23 @@ footer{background:#0d1e30;color:#d3dde5;padding:54px 0 25px}.footgrid{display:gr
 let current='es';
 const langButton=document.getElementById('language');
 function setLanguage(lang){
- current=lang;document.documentElement.lang=lang;
- document.querySelectorAll('[data-es]').forEach(el=>{const value=el.getAttribute('data-'+lang);if(value!==null)el.textContent=value});
- langButton.textContent=lang==='es'?'EN':'ES';
+ current = lang;
+ document.documentElement.lang = lang;
+
+ // Cambiar también el archivo del logotipo al cambiar el idioma.
+ const logo = document.getElementById('logo-owiat');
+ if (logo) {
+   logo.setAttribute('src', lang === 'en' ? './logo_ingles.png' : './logo.png');
+   logo.setAttribute('alt', lang === 'en'
+     ? 'OWIAT — World Observatory for Artificial Intelligence and Transparency'
+     : 'OWIAT — Observatorio Mundial de Inteligencia Artificial y Transparencia');
+ }
+
+ document.querySelectorAll('[data-es]').forEach(el => {
+   const value = el.getAttribute('data-' + lang);
+   if (value !== null) el.textContent = value;
+ });
+ langButton.textContent = lang === 'es' ? 'EN' : 'ES';
 }
 langButton.addEventListener('click',()=>setLanguage(current==='es'?'en':'es'));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
